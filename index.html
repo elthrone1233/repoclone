@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Darkstar Fury: Evo I</title>
+    <meta charset="utf-8">
+    <meta name="description"
+        content="Lock ’n load lasers, crank up the Synthwave beats, and ride shotgun with space samurai Fury in this indie sci-fi game by Patrick Heintzmann, featuring music from Nightride.FM.">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <link rel="icon" href="https://d3v6ruufp7os2k.cloudfront.net/assets/meta/favicons/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180"
+        href="https://d3v6ruufp7os2k.cloudfront.net/assets/meta/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="https://d3v6ruufp7os2k.cloudfront.net/assets/meta/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16"
+        href="https://d3v6ruufp7os2k.cloudfront.net/assets/meta/favicons/favicon-16x16.png">
+    <link rel="mask-icon" href="https://d3v6ruufp7os2k.cloudfront.net/assets/meta/favicons/safari-pinned-tab.svg"
+        color="#ff3838">
+    <meta name="msapplication-TileColor" content="#000000">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#000000">
+    <meta property="og:image" content="https://d3v6ruufp7os2k.cloudfront.net/assets/meta/darkstarFuryShare.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://d3v6ruufp7os2k.cloudfront.net/assets/meta/darkstarFuryShare.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="index.js"></script>
+    <link rel="stylesheet" crossorigin href="style.css">
+</head>
+
+<body>
+    <main id="app"><canvas id="glCanvas"></canvas>
+        <div id="nightrideFM"><canvas id="nightrideFM-canvas"></canvas></div>
+        <section id="main-loader">
+            <div id="main-loader-content"><svg id="main-loader-content-title" viewBox="0 0 925 138" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M465.02 35.01H387.45L393.36 29.1V0H363.36V16.68L314.63 65.41H299V95.41H316.81C323.37 95.41 329.66 92.8 334.3 88.16L357.63 64.83H357.65L368.16 54.27L364.88 64.83H429.41L386.3 107.94H350.54V137.94H388.48C395.04 137.94 401.33 135.33 405.97 130.69L465.02 71.64V35.02V35.01ZM88.45 35.02H129.25L129.22 35.04H159.22V71.66L100.17 130.71C95.53 135.35 89.24 137.96 82.68 137.96H44.74V107.96H80.5L86.87 101.59L74.78 89.5L95.99 68.29L104.19 76.49L113.17 85.51L110.75 77.71L123.62 64.84H58.63L35.3 88.17C30.66 92.81 24.37 95.42 17.81 95.42H0V65.42H15.63L64.36 16.69V0.0100021H94.36V29.11L88.45 35.02ZM167 40.35V64.81H285.4L290.99 59.46V35H172.6L167 40.35ZM806.59 35L801 40.35V64.81H919.4L924.99 59.46V35H806.59ZM143.81 0H158.86V28.8H143.81V0ZM135.31 0H120.26V28.8H135.31V0ZM715.45 35.01H763.02L763.01 35.02H793.01V71.64L733.96 130.69C729.32 135.33 723.03 137.94 716.47 137.94H678.53V107.94H714.29L720.66 101.57L708.57 89.48L729.78 68.27L741.87 80.36L741.89 80.34L747.02 85.49L744.58 77.65L757.4 64.83H685.63L662.3 88.16C657.66 92.8 651.37 95.41 644.81 95.41H627V65.41H642.63L691.36 16.68V0H721.36V29.1L715.45 35.01ZM597.39 71.29V34.67H478.6L473 40.02V64.48H561.77L518.66 107.59H482.89V137.59H520.83C527.39 137.59 533.68 134.98 538.32 130.34L568.26 100.4L565.24 90.68L571.6 97.07L571.63 97.04L602.82 128.23L618.97 112.08V101.95L592.84 75.82L597.38 71.28L597.39 71.29ZM566.82 26H569.48C570.46 26 571.25 26.5 571.25 27.11V30.44C571.25 31.05 570.46 31.55 569.48 31.55H566.82L562.39 28.78L566.82 26ZM582.7 26H580.04L575.61 28.78L580.04 31.55H582.7C583.68 31.55 584.47 31.05 584.47 30.44V27.11C584.47 26.5 583.68 26 582.7 26ZM593.27 26H595.93C596.91 26 597.7 26.5 597.7 27.11V30.44C597.7 31.05 596.91 31.55 595.93 31.55H593.27L588.84 28.78L593.27 26ZM256.58 69.79H253.92L249.49 72.57L253.92 75.34H256.58C257.56 75.34 258.35 74.84 258.35 74.23V70.9C258.35 70.29 257.56 69.79 256.58 69.79ZM267.14 69.79H269.8C270.78 69.79 271.57 70.29 271.57 70.9V74.23C271.57 74.84 270.78 75.34 269.8 75.34H267.14L262.71 72.57L267.14 69.79ZM283.03 69.79H280.37L275.94 72.57L280.37 75.34H283.03C284.01 75.34 284.8 74.84 284.8 74.23V70.9C284.8 70.29 284.01 69.79 283.03 69.79Z" />
+                    </svg>
+                <div id="main-loader-content-inner"><svg class="main-loader-content-icon" viewBox="0 0 20 20"
+                        fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                        class="main-loader-content-icon" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                        </svg> <svg class="main-loader-content-icon" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                        </svg> <svg class="main-loader-content-icon" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                        </svg>
+                    <div id="main-loader-content-inner-wrapper">
+                        <p id="main-loader-content-inner-wrapper-copy">loading</p>
+                        <p id="main-loader-content-inner-wrapper-copy-tw">loading 000</p>
+                        <p id="main-loader-content-inner-wrapper-progress">000</p>
+                        <p id="main-loader-content-inner-wrapper-progress-percent">%</p>
+                        <div id="main-loader-content-inner-wrapper-mask"></div>
+                    </div>
+                    <div id="main-loader-content-inner-bar"><svg id="main-loader-content-inner-bar-icon"
+                            viewBox="0 0 221 8" fill="none">
+                            <path
+                                d="M7.417 8H3.211L.27 0h4.197l2.95 8ZM9.45 8h4.207l-2.94-8H6.51l2.94 8ZM19.908 8H15.7l-2.95-8h4.206l2.95 8ZM21.941 8h4.207l-2.941-8H19l2.941 8ZM32.388 8H28.18l-2.94-8h4.206l2.94 8ZM34.431 8h4.207l-2.95-8H31.48l2.95 8ZM44.878 8h-4.207l-2.94-8h4.206l2.941 8ZM46.922 8h4.206l-2.95-8H43.97l2.95 8ZM57.368 8h-4.206l-2.94-8h4.206l2.94 8ZM63.608 8h-4.206l-2.94-8h4.206l2.94 8ZM69.948 8h-4.206l-2.94-8h4.206l2.94 8ZM71.992 8h4.206l-2.95-8H69.05l2.94 8ZM82.439 8h-4.207l-2.94-8h4.206l2.94 8ZM84.482 8h4.207l-2.95-8H81.53l2.951 8ZM94.929 8h-4.207l-2.94-8h4.206l2.94 8ZM96.962 8h4.207l-2.94-8h-4.207l2.94 8ZM107.419 8h-4.206l-2.951-8h4.206l2.951 8ZM109.453 8h4.206l-2.94-8h-4.207l2.941 8ZM119.909 8h-4.206l-2.951-8h4.207l2.95 8ZM121.943 8h4.206l-2.94-8h-4.207l2.941 8ZM128.183 8h4.207l-2.941-8h-4.207l2.941 8ZM134.523 8h4.206l-2.94-8h-4.207l2.941 8ZM144.98 8h-4.207l-2.941-8h4.197l2.951 8ZM147.013 8h4.207l-2.941-8h-4.206l2.94 8ZM157.47 8h-4.207l-2.95-8h4.206l2.951 8ZM159.503 8h4.207l-2.941-8h-4.206l2.94 8ZM169.95 8h-4.206l-2.941-8h4.207l2.94 8ZM171.994 8h4.206l-2.95-8h-4.207l2.951 8ZM182.44 8h-4.206l-2.941-8h4.207l2.94 8ZM184.374 8h4.317l-2.951-8h-4.316l2.95 8ZM194.931 8h-4.207l-2.941-8h4.207l2.941 8ZM209.714 8h4.206l-2.95-8h-4.207l2.951 8Z" />
+                            <path
+                                d="M190.724 8h4.207l-2.941-8h-4.207l2.941 8ZM178.234 8h4.206l-2.94-8h-4.207l2.941 8ZM171.994 8h4.206l-2.95-8h-4.207l2.951 8ZM216.063 8h4.207l-2.941-8h-4.206l2.94 8ZM203.573 8h4.207l-2.941-8h-4.206l2.94 8ZM197.333 8h4.207l-2.951-8h-4.207l2.951 8Z" />
+                            </svg>
+                        <div id="main-loader-content-inner-bar-mask"></div>
+                    </div>
+                </div>
+                <p id="main-loader-content-descr">Darkstar Fury: Evo I</p>
+            </div>
+        </section>
+        <section id="level-loader" class="screen">
+            <div id="level-loader-content">
+                <p id="level-loader-content-level-title"></p>
+                <div id="level-loader-content-inner"><svg class="level-loader-content-icon" viewBox="0 0 20 20"
+                        fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                        class="level-loader-content-icon" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                        </svg> <svg class="level-loader-content-icon" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                        </svg> <svg class="level-loader-content-icon" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                        </svg>
+                    <div id="level-loader-content-inner-wrapper">
+                        <p id="level-loader-content-inner-wrapper-copy">loading</p>
+                        <p id="level-loader-content-inner-wrapper-copy-tw">loading 000</p>
+                        <p id="level-loader-content-inner-wrapper-progress">00</p>
+                        <p id="level-loader-content-inner-wrapper-progress-percent">%</p>
+                        <div id="level-loader-content-inner-wrapper-mask"></div>
+                    </div>
+                    <div id="level-loader-content-inner-bar"><svg id="level-loader-content-inner-bar-icon"
+                            viewBox="0 0 221 8" fill="none">
+                            <path
+                                d="M7.417 8H3.211L.27 0h4.197l2.95 8ZM9.45 8h4.207l-2.94-8H6.51l2.94 8ZM19.908 8H15.7l-2.95-8h4.206l2.95 8ZM21.941 8h4.207l-2.941-8H19l2.941 8ZM32.388 8H28.18l-2.94-8h4.206l2.94 8ZM34.431 8h4.207l-2.95-8H31.48l2.95 8ZM44.878 8h-4.207l-2.94-8h4.206l2.941 8ZM46.922 8h4.206l-2.95-8H43.97l2.95 8ZM57.368 8h-4.206l-2.94-8h4.206l2.94 8ZM63.608 8h-4.206l-2.94-8h4.206l2.94 8ZM69.948 8h-4.206l-2.94-8h4.206l2.94 8ZM71.992 8h4.206l-2.95-8H69.05l2.94 8ZM82.439 8h-4.207l-2.94-8h4.206l2.94 8ZM84.482 8h4.207l-2.95-8H81.53l2.951 8ZM94.929 8h-4.207l-2.94-8h4.206l2.94 8ZM96.962 8h4.207l-2.94-8h-4.207l2.94 8ZM107.419 8h-4.206l-2.951-8h4.206l2.951 8ZM109.453 8h4.206l-2.94-8h-4.207l2.941 8ZM119.909 8h-4.206l-2.951-8h4.207l2.95 8ZM121.943 8h4.206l-2.94-8h-4.207l2.941 8ZM128.183 8h4.207l-2.941-8h-4.207l2.941 8ZM134.523 8h4.206l-2.94-8h-4.207l2.941 8ZM144.98 8h-4.207l-2.941-8h4.197l2.951 8ZM147.013 8h4.207l-2.941-8h-4.206l2.94 8ZM157.47 8h-4.207l-2.95-8h4.206l2.951 8ZM159.503 8h4.207l-2.941-8h-4.206l2.94 8ZM169.95 8h-4.206l-2.941-8h4.207l2.94 8ZM171.994 8h4.206l-2.95-8h-4.207l2.951 8ZM182.44 8h-4.206l-2.941-8h4.207l2.94 8ZM184.374 8h4.317l-2.951-8h-4.316l2.95 8ZM194.931 8h-4.207l-2.941-8h4.207l2.941 8ZM209.714 8h4.206l-2.95-8h-4.207l2.951 8Z" />
+                            <path
+                                d="M190.724 8h4.207l-2.941-8h-4.207l2.941 8ZM178.234 8h4.206l-2.94-8h-4.207l2.941 8ZM171.994 8h4.206l-2.95-8h-4.207l2.951 8ZM216.063 8h4.207l-2.941-8h-4.206l2.94 8ZM203.573 8h4.207l-2.941-8h-4.206l2.94 8ZM197.333 8h4.207l-2.951-8h-4.207l2.951 8Z" />
+                            </svg>
+                        <div id="level-loader-content-inner-bar-mask"></div>
+                    </div>
+                </div>
+                <p id="level-loader-content-level-descr"></p>
+            </div>
+        </section>
+        <section id="accessibility" class="screen">
+            <div id="accessibility-content">
+                <div id="accessibility-content-inner">
+                    <div id="accessibility-content-inner-bg" class="bg-shape-octa">
+                        <div class="bg-shape-octa-corners-top"></div>
+                        <div class="bg-shape-octa-corners-bottom"></div>
+                    </div>
+                    <div id="accessibility-content-inner-icons"><svg class="accessibility-content-inner-icon"
+                            viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                            class="accessibility-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                            </svg> <svg class="accessibility-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                            </svg> <svg class="accessibility-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                            </svg></div>
+                    <p id="accessibility-content-inner-copy" class="copy">This content may contain intense visual
+                        stimuli that could cause discomfort or seizures in individuals with photosensitive epilepsy.
+                        Viewer discretion is advised.</p>
+                    <p id="accessibility-content-inner-tw" class="copy"><span
+                            id="accessibility-content-inner-tw-copy"></span> <span
+                            id="accessibility-content-inner-tw-cursor"></span></p>
+                </div><button id="accessibility-content-btn" class="btn" aria-label="enter">
+                    <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 103 40" fill="none">
+                        <path clip-rule="evenodd"
+                            d="M2.973 12.906V37.75h86.67c.028-.04.06-.078.095-.113l10.219-10.498a.98.98 0 0 1 .069-.065V3H12.681c-.021 0-.042 0-.063-.002l-9.645 9.908Zm9.488-11.882c.07-.016.144-.024.22-.024h88l.05.001h1.295V27.5a1 1 0 0 1-.528.881c-.04.069-.089.133-.146.192L91.132 39.07a.985.985 0 0 1-.278.201 1 1 0 0 1-.854.479H2.287a.998.998 0 0 1-.768-.359 1 1 0 0 1-.546-.891v-26c0-.285.12-.542.31-.724L11.498 1.283a.968.968 0 0 1 .964-.259Z" />
+                        </svg> <span class="btn-copy">enter</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                        fill="none">
+                        <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                </button>
+            </div>
+        </section>
+        <section id="intro" class="screen">
+            <div id="intro-content">
+                <div id="intro-content-audio">
+                    <p id="intro-content-audio-fft" class="intro-content-audio-meta"></p>
+                    <p id="intro-content-audio-fbc" class="intro-content-audio-meta"></p>
+                    <p id="intro-content-audio-khz" class="intro-content-audio-meta"></p>
+                    <p id="intro-content-audio-lat" class="intro-content-audio-meta"></p>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                    <div class="intro-content-audio-bar"></div>
+                </div><video id="intro-content-video"
+                    src="https://d3v6ruufp7os2k.cloudfront.net/assets/videos/intro.mp4" crossorigin="anonymous"
+                    type="video/mp4" preload="auto" webkit-playsinline playsinline muted></video>
+                <div id="intro-content-video-timeline-wrapper">
+                    <div id="intro-content-video-icons"><svg class="intro-content-video-icon" viewBox="0 0 20 20"
+                            fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                            class="intro-content-video-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                            </svg> <svg class="intro-content-video-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                            </svg> <svg class="intro-content-video-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                            </svg></div>
+                    <div id="intro-content-video-timeline">
+                        <div id="intro-content-video-timeline-markers-container"></div>
+                        <div id="intro-content-video-timeline-progress"></div><svg
+                            id="intro-content-video-timeline-progress-icon" viewBox="0 0 9 9" fill="none">
+                            <g>
+                                <path
+                                    d="M0.13 4.42999V1.76996C0.13 0.789958 0.92002 0 1.90002 0L7.23004 0C8.21004 0 9 0.789958 9 1.76996V4.42999L4.57001 8.85999" />
+                            </g>
+                            <defs>
+                                <clipPath>
+                                    <rect width="9" height="9" fill="white" transform="matrix(0 1 -1 0 9 0)" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <p id="intro-content-video-timeline-timer"><span
+                            id="intro-content-video-timeline-timer-time">00.00</span> <span
+                            id="intro-content-video-timeline-timer-seperator">|</span> <span
+                            id="intro-content-video-timeline-timer-duration">32.00</span></p>
+                </div><button id="intro-content-skip-btn" class="btn" aria-label="intro skip">
+                    <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 80 39" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M12.1249 2L7.17088 6.95401L2 12.3719V24.5105V36.7664H67.8189L72.7663 31.5305L72.776 31.5202L72.7859 31.5102L77.7409 26.554V2H12.1249ZM0.308054 11.2508L5.77073 5.52714L5.7788 5.51869L5.78705 5.51043L10.9679 0.329543C11.0876 0.209852 11.2293 0.127636 11.3792 0.0827091C11.5014 0.0295047 11.6362 0 11.778 0H78.5C78.5135 0 78.5269 0.000266143 78.5402 0.000793457H79.7409V26.9727C79.7409 27.2851 79.5977 27.564 79.3734 27.7473C79.363 27.7588 79.3523 27.7699 79.3413 27.781L74.1717 32.9519L69.2076 38.2056C69.1358 38.2815 69.0552 38.3435 68.9691 38.3914C68.7859 38.62 68.5042 38.7664 68.1884 38.7664H1.19833C0.823289 38.7664 0.496466 38.56 0.325323 38.2545C0.125395 38.0716 0 37.8086 0 37.5164V24.5105V11.9728C0 11.689 0.118201 11.4328 0.308054 11.2508Z" />
+                        </svg> <span class="btn-copy">skip</span> <svg class="btn-marker" viewBox="0 0 9 9" fill="none">
+                        <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                </button>
+            </div>
+        </section>
+        <section id="menu" class="screen">
+            <div id="menu-main" class="component"><button id="menu-main-nightride-audio-btn" aria-label="audio"><svg
+                        id="menu-main-nightride-audio-btn-circle" viewBox="0 0 120 120">
+                        <circle id="menu-main-nightride-audio-btn-circle-path" cx="60" cy="60" r="54"
+                            pathLength="100" /></svg>
+                    <div id="menu-main-nightride-audio-btn-play"></div>
+                    <div id="menu-main-nightride-audio-btn-stop"></div>
+                </button>
+                <div id="menu-main-btns"><button id="menu-main-start-btn" class="menu-main-btn btn" aria-label="start">
+                        <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 103 40" fill="none">
+                            <path clip-rule="evenodd"
+                                d="M2.973 12.906V37.75h86.67c.028-.04.06-.078.095-.113l10.219-10.498a.98.98 0 0 1 .069-.065V3H12.681c-.021 0-.042 0-.063-.002l-9.645 9.908Zm9.488-11.882c.07-.016.144-.024.22-.024h88l.05.001h1.295V27.5a1 1 0 0 1-.528.881c-.04.069-.089.133-.146.192L91.132 39.07a.985.985 0 0 1-.278.201 1 1 0 0 1-.854.479H2.287a.998.998 0 0 1-.768-.359 1 1 0 0 1-.546-.891v-26c0-.285.12-.542.31-.724L11.498 1.283a.968.968 0 0 1 .964-.259Z" />
+                            </svg> <span class="btn-copy">start</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                    </button> <button id="menu-main-about-btn" class="menu-main-btn btn" aria-label="about">
+                        <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 103 40" fill="none">
+                            <path clip-rule="evenodd"
+                                d="M2.973 12.906V37.75h86.67c.028-.04.06-.078.095-.113l10.219-10.498a.98.98 0 0 1 .069-.065V3H12.681c-.021 0-.042 0-.063-.002l-9.645 9.908Zm9.488-11.882c.07-.016.144-.024.22-.024h88l.05.001h1.295V27.5a1 1 0 0 1-.528.881c-.04.069-.089.133-.146.192L91.132 39.07a.985.985 0 0 1-.278.201 1 1 0 0 1-.854.479H2.287a.998.998 0 0 1-.768-.359 1 1 0 0 1-.546-.891v-26c0-.285.12-.542.31-.724L11.498 1.283a.968.968 0 0 1 .964-.259Z" />
+                            </svg> <span class="btn-copy">about</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                    </button> <button id="menu-main-highscores-btn" class="menu-main-btn btn" aria-label="highscores">
+                        <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 149 39" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 11.92v24.843h133.669c.029-.04.06-.077.095-.113l5.11-5.249 5.109-5.248c.023-.023.046-.045.069-.065l.001-24.076-.053.001H11.707l-.062-.001L6.808 6.98 2 11.92ZM11.488.038c.07-.016.144-.025.22-.025H146c.018 0 .035 0 .053.002h2l-.001 26.497a1 1 0 0 1-.527.882.981.981 0 0 1-.147.192l-5.109 5.248-5.11 5.25a.974.974 0 0 1-.316.217 1 1 0 0 1-.843.462H1a1 1 0 0 1-.992-1.125A1.01 1.01 0 0 1 0 37.513v-26c0-.284.12-.541.31-.723l5.103-5.243 5.11-5.25a.968.968 0 0 1 .965-.26Z" />
+                            </svg> <span class="btn-copy">highscores</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                    </button></div>
+                <div id="menu-main-metrics">
+                    <div id="menu-main-metrics-icons"><svg class="menu-main-metrics-icon" viewBox="0 0 20 20"
+                            fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                            class="menu-main-metrics-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                            </svg> <svg class="menu-main-metrics-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                            </svg> <svg class="menu-main-metrics-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                            </svg></div>
+                    <div class="menu-main-metrics-items">
+                        <div id="metrics-item-screen" class="metrics-item">
+                            <p class="metrics-item-copy">dsp:</p>
+                            <p id="metrics-item-screen-value" class="metrics-item-value"></p>
+                        </div>
+                        <div id="metrics-item-fps" class="metrics-item">
+                            <p class="metrics-item-copy">fps:</p>
+                            <p id="metrics-item-fps-value" class="metrics-item-value"></p>
+                        </div>
+                    </div>
+                    <div class="menu-main-metrics-items">
+                        <div id="metrics-item-date" class="metrics-item reversed">
+                            <p class="metrics-item-copy">&nbsp;:date</p>
+                            <p id="metrics-item-date-value" class="metrics-item-value"></p>
+                        </div>
+                        <div id="metrics-item-time" class="metrics-item reversed">
+                            <p class="metrics-item-copy">&nbsp;:time</p>
+                            <p id="metrics-item-time-value" class="metrics-item-value"></p>
+                        </div>
+                    </div>
+                    <div class="menu-main-metrics-items">
+                        <div id="metrics-item-mouseY" class="metrics-item reversed">
+                            <p class="metrics-item-copy">&nbsp;:\\\</p>
+                            <p id="metrics-item-mouseY-value" class="metrics-item-value"></p>
+                        </div>
+                    </div>
+                    <div class="menu-main-metrics-items">
+                        <div id="metrics-item-evo" class="metrics-item">
+                            <p class="metrics-item-copy">evo:</p>
+                            <p id="metrics-item-evo-value" class="metrics-item-value">Alpha</p>
+                        </div>
+                        <div id="metrics-item-date" class="metrics-item">
+                            <p class="metrics-item-copy">vers:</p>
+                            <p id="metrics-item-date-value" class="metrics-item-value">01.08.84</p>
+                        </div>
+                    </div>
+                    <div class="menu-main-metrics-items">
+                        <div id="metrics-item-log" class="metrics-item reversed">
+                            <p class="metrics-item-copy">&nbsp;:log</p>
+                            <p id="metrics-item-log-value" class="metrics-item-value">74.906</p>
+                        </div>
+                        <div id="metrics-item-system" class="metrics-item reversed">
+                            <p class="metrics-item-copy">&nbsp;:sys</p>
+                            <p id="metrics-item-system-value" class="metrics-item-value"></p>
+                        </div>
+                    </div>
+                    <div class="menu-main-metrics-items">
+                        <div id="metrics-item-mouseX" class="metrics-item">
+                            <p class="metrics-item-copy">///:</p>
+                            <p id="metrics-item-mouseX-value" class="metrics-item-value">0.0186</p>
+                        </div>
+                    </div>
+                </div>
+                <p id="menu-main-copyright" class="copy">© 2025 Darkstar Fury and <a class="link"
+                        href="https://www.patrickheintzmann.com" target="_blank">Patrick Heintzmann</a>. Music by <a
+                        class="link" href="https://nightride.fm/" target="_blank">NightRideFM</a>. All rights reserved.
+                </p>
+            </div>
+            <div id="menu-about" class="component"><button id="menu-about-close-btn" class="btn-close"
+                    aria-label="about close">
+                    <div class="btn-close-bg"></div><svg class="btn-border" viewBox="0 0 56 39" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M2 11.9197V24.5135V36.7634H42.6691C42.6977 36.7238 42.7295 36.6859 42.7644 36.65L47.8739 31.4013L52.9833 26.1525C53.0056 26.1296 53.0286 26.1081 53.0524 26.0879L53.0525 2.01344L11.7073 2.01344C11.6862 2.01344 11.6653 2.01279 11.6446 2.0115L6.80805 6.98023L2 11.9197ZM11.4879 0.0375825C11.5585 0.0217772 11.6319 0.0134384 11.7073 0.0134384H54C54.0171 0.0134384 54.034 0.0138654 54.0509 0.0147093L55.0525 0.0147131L55.0524 26.5122C55.0524 26.8935 54.839 27.225 54.525 27.3937C54.4847 27.4621 54.4358 27.5266 54.3783 27.5857L49.2688 32.8345L44.1594 38.0832C44.0657 38.1794 43.958 38.2522 43.843 38.3016C43.6653 38.5793 43.3541 38.7634 43 38.7634H1.31315C1.00487 38.7634 0.729178 38.6239 0.54574 38.4046C0.221792 38.2391 0 37.9022 0 37.5135V24.5135V11.5135C0 11.2291 0.118734 10.9724 0.309338 10.7903L5.41303 5.54708L10.5236 0.296816C10.7847 0.0285267 11.1559 -0.0578842 11.4879 0.0375825Z" />
+                        </svg> <svg class="btn-close-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="m8.766 10.18 6.79 6.79 1.415-1.414-6.794-6.793 6.97-6.996L15.732.355 8.763 7.35 1.707.293.293 1.707 7.35 8.766.584 15.558l1.417 1.411 6.765-6.79Z" />
+                        </svg>
+                </button>
+                <div id="menu-about-nav">
+                    <div class="menu-about-nav-item">
+                        <div id="menu-about-nav-item-name-a" class="menu-about-nav-item-name">
+                            <p class="menu-about-nav-item-name-copy">Bushidō</p>
+                            <div class="menu-about-nav-item-name-mask"></div>
+                        </div>
+                        <div class="menu-about-nav-item-marker"><svg class="menu-about-nav-item-marker-icon"
+                                viewBox="0 0 9 9" fill="none">
+                                <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                </svg></div>
+                        <div class="menu-about-nav-item-cta"></div>
+                    </div>
+                    <div class="menu-about-nav-item">
+                        <div id="menu-about-nav-item-name-b" class="menu-about-nav-item-name">
+                            <p class="menu-about-nav-item-name-copy">Ken to Rei</p>
+                            <div class="menu-about-nav-item-name-mask"></div>
+                        </div>
+                        <div class="menu-about-nav-item-marker"><svg class="menu-about-nav-item-marker-icon"
+                                viewBox="0 0 9 9" fill="none">
+                                <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                </svg> <svg class="menu-about-nav-item-marker-icon" viewBox="0 0 9 9" fill="none">
+                                <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                </svg></div>
+                        <div class="menu-about-nav-item-cta"></div>
+                    </div>
+                    <div class="menu-about-nav-item">
+                        <div id="menu-about-nav-item-name-c" class="menu-about-nav-item-name">
+                            <p class="menu-about-nav-item-name-copy">Kyōdō</p>
+                            <div class="menu-about-nav-item-name-mask"></div>
+                        </div>
+                        <div class="menu-about-nav-item-marker"><svg class="menu-about-nav-item-marker-icon"
+                                viewBox="0 0 9 9" fill="none">
+                                <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                </svg> <svg class="menu-about-nav-item-marker-icon" viewBox="0 0 9 9" fill="none">
+                                <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                </svg> <svg class="menu-about-nav-item-marker-icon" viewBox="0 0 9 9" fill="none">
+                                <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                </svg></div>
+                        <div class="menu-about-nav-item-cta"></div>
+                    </div>
+                </div>
+                <div id="menu-about-content">
+                    <div id="menu-about-intro" class="menu-about-section">
+                        <div class="menu-about-section-bg bg-shape-octa">
+                            <div class="bg-shape-octa-corners-top"></div>
+                            <div class="bg-shape-octa-corners-bottom"></div>
+                            <div id="menu-about-intro-header">
+                                <div id="menu-about-intro-header-headline">
+                                    <div class="menu-about-intro-header-headline-icons"><svg
+                                            class="menu-about-intro-scroll-icon" viewBox="0 0 20 8" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M4.28429 8H0L2.99493 0H7.27923L4.28429 8ZM10.6396 8H6.35534L9.36043 0H13.6447L10.6396 8ZM12.7208 8H17.0051L20 0H15.7158L12.7208 8Z" />
+                                            </svg></div>
+                                    <p id="menu-about-intro-header-headline-copy">About</p>
+                                    <div class="menu-about-intro-header-headline-icons"><svg viewBox="0 0 20 8"
+                                            fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M4.28429 0L0 0L2.99493 8L7.27923 8L4.28429 0ZM10.6396 0L6.35534 0L9.36043 8L13.6447 8L10.6396 0ZM12.7208 0L17.0051 0L20 8L15.7158 8L12.7208 0Z" />
+                                            </svg></div>
+                                </div><span id="menu-about-intro-header-subline">Darkstar Fury: Evo I</span>
+                            </div>
+                            <p id="menu-about-intro-copy" class="section-copy">In a distant future, Earth faces
+                                annihilation by relentless alien invaders. Humanity's last hope rests with Fury, the
+                                lone space samurai, and his trusty spaceship, Darkstar. Guided by the ethereal synthwave
+                                spirit, Fury embarks on a menacing journey through the deepest galaxies where the fate
+                                of mankind hangs in the balance.</p>
+                            <div id="menu-about-intro-scroll">
+                                <div id="menu-about-intro-scroll-icons"><svg viewBox="0 0 21 20" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M2.94714 2H19.95H20.95V0H19.95H2.5V2.75373e-05H0.947144V19V20H2.94714V19V2Z" />
+                                        </svg> <svg viewBox="0 0 20 20" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                                        </svg> <svg viewBox="0 0 20 20" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                                        </svg> <svg viewBox="0 0 20 20" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                                        </svg></div>
+                                <p id="menu-about-intro-scroll-copy">scroll down</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="menu-about-gameplay" class="menu-about-section">
+                        <div class="menu-about-section-bg bg-shape-octa">
+                            <div class="bg-shape-octa-corners-top"></div>
+                            <div class="bg-shape-octa-corners-bottom"></div>
+                            <div class="menu-about-section-title">
+                                <div class="menu-about-section-title-headline">
+                                    <div class="menu-about-section-title-headline-icons"><svg viewBox="0 0 9 9"
+                                            fill="none">
+                                            <path
+                                                d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                            </svg></div>
+                                    <p class="menu-about-section-title-subline">Bushid<span
+                                            class="menu-about-copy-hypen uppercase">o</span></p>
+                                    <div class="menu-about-section-title-headline-icons"><svg viewBox="0 0 9 9"
+                                            fill="none">
+                                            <path
+                                                d="M4.43 8.87H1.77C.79 8.87 0 8.08 0 7.1V1.77C0 .79.79 0 1.77 0h2.66l4.43 4.43" />
+                                            </svg></div>
+                                </div><span class="menu-about-section-title-caption">Way of the Warrior</span>
+                            </div>
+                            <p class="section-copy">Your journey as the lone space samurai is not just about survival,
+                                but also about mastering yourself. Navigate the galaxy, destroy enemies, and emerge
+                                victorious in the battle for human survival. Prove your abilities by earning high scores
+                                and making it to the top of the leaderbaord. Here's how you can carve your name in the
+                                stars.</p>
+                            <div class="menu-about-gameplay-controls">
+                                <div class="menu-about-gameplay-controls-inner">
+                                    <p class="section-subHeader"><svg viewBox="0 0 21 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M2.94714 2H19.95H20.95V0H19.95H2.5V2.75373e-05H0.947144V19V20H2.94714V19V2Z" />
+                                            </svg> <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                                            </svg> Keyboard controls <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                                            </svg> <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                                            </svg></p>
+                                    <p class="menu-about-gameplay-controls-inner-copy copy">Using either the <span
+                                            class="copy-highlight">ARROW keys</span> or the <span
+                                            class="copy-highlight">WASD keys</span>, you can maneuver the Darkstar
+                                        through the galaxy. Pressing the <span class="copy-highlight">SPACEBAR</span>
+                                        allows you to unleash your laser weapons. To pause and get to the menu, use the
+                                        <span class="copy-highlight">ESCAPE key</span>.</p>
+                                </div>
+                                <div class="menu-about-gameplay-controls-icons"><svg
+                                        id="menu-about-gameplay-controls-keyboard-wasd" viewBox="0 0 162 106"
+                                        fill="none">
+                                        <path
+                                            d="m81.744 22.967 2.92 12.04h2.3l3.76-14h-1.78l-2.9 12.32-.08.5h-.08l-.12-.5-3.04-12.32h-2.22l-2.96 12.32-.08.5h-.1l-.1-.5-3-12.32h-1.78l3.76 14h2.36l2.86-12.04.1-.5h.08l.1.5Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M105.815 13.914c0-.301-.133-.57-.343-.754a.981.981 0 0 0-.257-.444L92.768.3a1.01 1.01 0 0 0-.84-.286A1.008 1.008 0 0 0 91.766 0H69.682a1 1 0 0 0-.865.498L56.427 12.66a.988.988 0 0 0-.277.506.998.998 0 0 0-.335.747v34.935a1 1 0 0 0 .739.965.996.996 0 0 0 .581.187h47.366c.186 0 .36-.051.509-.14a1 1 0 0 0 .805-.98V13.914Zm-48 .185V48h46V14.145l-.028-.027L91.641 2h-21.5L57.844 14.073a.976.976 0 0 1-.028.026Z"
+                                            fill="#25ab6f" class="path-green" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M129.371 59.007v-14h7.4c.347 0 .667.133.96.4l1.92 1.6c.32.266.48.533.48.8v8.4c0 .266-.16.533-.48.8l-1.92 1.6c-.293.266-.613.4-.96.4h-7.4Zm9.08-3.4v-7.2c0-.267-.16-.534-.48-.8l-.96-.8c-.293-.267-.613-.4-.96-.4h-5v11.2h5c.347 0 .667-.134.96-.4l.96-.8c.32-.267.48-.534.48-.8Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M148.168 77.479a.995.995 0 0 1-.753.343h-34.967a1 1 0 0 1-.981-.805.998.998 0 0 1-.139-.51V29.143c0-.217.069-.418.186-.581.115-.426.504-.74.966-.74h34.935c.297 0 .564.13.747.336.186.038.362.13.506.277l12.163 12.39a1 1 0 0 1 .497.865v22.083c0 .056-.004.11-.013.163.038.299-.058.611-.286.84L148.612 77.22a.986.986 0 0 1-.444.258Zm-34.84-47.657h33.901l.014.015.012.012 12.073 12.3v21.499l-12.117 12.146a.512.512 0 0 0-.026.028h-33.857v-46Z"
+                                            fill="#25ab6f" class="path-green" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="m26.269 45.007-4.8 14h1.68l1-2.9h6.66l1.04 2.9h1.68l-4.9-14h-2.36Zm1.14 1.2h.08c0 .16.046.353.14.58l2.76 8.02h-5.82l2.7-8.02c.093-.227.14-.42.14-.58Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M13.16 28.35a.998.998 0 0 1 .754-.343H48.88a1 1 0 0 1 .98.805.994.994 0 0 1 .14.508v47.366a.995.995 0 0 1-.187.582 1 1 0 0 1-.965.739H13.914a.998.998 0 0 1-.747-.336.986.986 0 0 1-.506-.276L.498 65.005A1 1 0 0 1 0 64.138V42.056c0-.055.004-.11.013-.162a1.01 1.01 0 0 1 .286-.84l12.417-12.447a.988.988 0 0 1 .444-.258ZM48 76.006H14.1l-.01-.01-.017-.018L2 63.679V42.182l12.117-12.147a.975.975 0 0 0 .027-.027H48v46Z"
+                                            fill="#25ab6f" class="path-green" />
+                                        <path
+                                            d="M83.62 78.607h-4.78c-.32 0-.64-.134-.96-.4l-.54-.46c-.28-.227-.42-.494-.42-.8v-4.14c0-.4.16-.734.48-1l.48-.4c.32-.267.64-.4.96-.4h5.32c.32 0 .64.133.96.4l.48.4c.32.266.48.6.48 1v.8H84.4v-.38c0-.2-.013-.327-.04-.38-.013-.067-.08-.147-.2-.24-.12-.094-.213-.147-.28-.16-.066-.027-.22-.04-.46-.04h-3.84c-.24 0-.393.013-.46.04-.066.013-.16.066-.28.16-.12.093-.193.173-.22.24-.013.053-.02.18-.02.38v3.16c0 .2.007.333.02.4.027.053.1.126.22.22.12.093.214.153.28.18.067.013.22.02.46.02h4.78c.32 0 .64.133.96.4l.48.4c.32.266.48.6.48 1v4.2c0 .4-.16.733-.48 1l-.48.4c-.32.266-.64.4-.96.4h-5.72c-.32 0-.64-.134-.96-.4l-.48-.4a1.25 1.25 0 0 1-.48-1v-.8h1.68v.38c0 .2.007.333.02.4.027.053.1.126.22.22.12.093.214.153.28.18.067.013.22.02.46.02h4.24c.24 0 .394-.007.46-.02.067-.027.16-.087.28-.18.12-.094.187-.167.2-.22.027-.067.04-.2.04-.4v-3.36c0-.2-.013-.327-.04-.38-.013-.067-.08-.147-.2-.24-.12-.094-.213-.147-.28-.16-.066-.027-.22-.04-.46-.04Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M56.346 92.175a.998.998 0 0 1-.342-.753V56.455a1 1 0 0 1 .805-.981.995.995 0 0 1 .508-.14h47.366c.217 0 .418.07.582.187a1 1 0 0 1 .738.965v34.936a.996.996 0 0 1-.335.746.984.984 0 0 1-.276.506l-12.39 12.163a1 1 0 0 1-.866.498H70.053a.967.967 0 0 1-.162-.013 1.011 1.011 0 0 1-.84-.286L56.603 92.619a.988.988 0 0 1-.258-.444Zm47.657-34.84v33.9a1.653 1.653 0 0 0-.027.027l-12.3 12.073H70.178L58.031 91.218a.618.618 0 0 0-.011-.012l-.016-.015V57.335h45.999Z"
+                                            fill="#25ab6f" class="path-green" /></svg> <svg
+                                        id="menu-about-gameplay-controls-keyboard-arrows" viewBox="0 0 162 106"
+                                        fill="none">
+                                        <path
+                                            d="m80.293 21.3-6.364 6.363a1 1 0 0 0 1.414 1.414L80 24.42v11.586h2V24.421l4.657 4.656a1 1 0 1 0 1.414-1.414L81.707 21.3a1 1 0 0 0-1.414 0Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M105.814 13.914c0-.3-.132-.57-.342-.754a.984.984 0 0 0-.258-.444L92.768.3a1.01 1.01 0 0 0-.84-.286A1.006 1.006 0 0 0 91.765 0H69.682a1 1 0 0 0-.865.498L56.427 12.66a.987.987 0 0 0-.277.506.997.997 0 0 0-.335.747v34.935a1 1 0 0 0 .739.966.995.995 0 0 0 .581.186h47.366c.185 0 .359-.05.508-.14a1 1 0 0 0 .805-.98V13.914Zm-47.999.186V48h45.999V14.145a1.322 1.322 0 0 1-.027-.027L91.641 2h-21.5L57.844 14.073l-.028.027Z"
+                                            fill="#25ab6f" class="path-green" />
+                                        <path
+                                            d="m139.707 52.3-6.364-6.365a1 1 0 1 0-1.414 1.414l4.657 4.657H125v2h11.586l-4.657 4.657a1 1 0 1 0 1.414 1.414l6.364-6.364a1 1 0 0 0 0-1.414Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M148.169 77.479a.999.999 0 0 1-.754.342h-34.967a1 1 0 0 1-.981-.805.998.998 0 0 1-.139-.509V29.141c0-.216.069-.417.186-.58.115-.427.504-.74.966-.74h34.935c.297 0 .564.13.747.335.185.039.362.131.506.277l12.163 12.39a1 1 0 0 1 .497.865v22.084c0 .055-.004.11-.013.162.038.3-.058.612-.286.84l-12.417 12.447a.989.989 0 0 1-.443.258ZM113.328 29.82h33.901l.026.028 12.073 12.299v21.5l-12.117 12.146a.512.512 0 0 0-.026.027h-33.857v-46Z"
+                                            fill="#25ab6f" class="path-green" />
+                                        <path
+                                            d="m27.657 60.077-6.364-6.364a1 1 0 0 1 0-1.414l6.364-6.364a1 1 0 0 1 1.414 1.414l-4.657 4.657H36v2H24.414l4.657 4.657a1 1 0 0 1-1.414 1.414Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M13.16 28.349a.997.997 0 0 1 .754-.343H48.88a1 1 0 0 1 .98.805.995.995 0 0 1 .14.509v47.366a.996.996 0 0 1-.187.581 1 1 0 0 1-.965.74H13.914a.998.998 0 0 1-.747-.336.987.987 0 0 1-.506-.277L.498 65.004A1 1 0 0 1 0 64.139V42.056c0-.056.004-.11.013-.163a1.01 1.01 0 0 1 .286-.84l12.417-12.446a.987.987 0 0 1 .444-.258ZM48 76.006H14.1a1.132 1.132 0 0 0-.027-.028L2 63.68v-21.5l12.117-12.146a.856.856 0 0 0 .027-.028H48v46Z"
+                                            fill="#25ab6f" class="path-green" />
+                                        <path
+                                            d="m88.071 78.35-6.364 6.363a1 1 0 0 1-1.414 0l-6.364-6.364a1 1 0 0 1 1.414-1.414L80 81.592V70.006h2v11.586l4.657-4.657a1 1 0 0 1 1.414 1.414Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M56.346 92.175a.998.998 0 0 1-.342-.754V56.454a1 1 0 0 1 .805-.98.995.995 0 0 1 .508-.14h47.367c.216 0 .417.07.581.186.425.115.739.504.739.966V91.42c0 .297-.13.564-.336.747a.983.983 0 0 1-.276.506l-12.39 12.163a1 1 0 0 1-.866.498H70.053c-.055 0-.11-.005-.162-.013a1.012 1.012 0 0 1-.84-.287L56.603 92.618a.988.988 0 0 1-.258-.443Zm47.658-34.84v33.9a.468.468 0 0 0-.028.027l-12.3 12.073H70.178L58.031 91.217a1.15 1.15 0 0 0-.027-.026V57.334h46Z"
+                                            fill="#25ab6f" class="path-green" /></svg> <svg
+                                        id="menu-about-gameplay-controls-keyboard-space" viewBox="0 0 162 50"
+                                        fill="none">
+                                        <path
+                                            d="M52.045 27.5h4.78c.24 0 .393.014.46.04.067.014.16.067.28.16.12.094.187.174.2.24.027.054.04.18.04.38v3.36c0 .2-.013.334-.04.4-.013.054-.08.127-.2.22-.12.094-.213.154-.28.18-.066.014-.22.02-.46.02h-4.24c-.24 0-.393-.006-.46-.02a1.318 1.318 0 0 1-.28-.18c-.12-.093-.193-.166-.22-.22a2.52 2.52 0 0 1-.02-.4v-.38h-1.68v.8c0 .4.16.734.48 1l.48.4c.32.267.64.4.96.4h5.72c.32 0 .64-.133.96-.4l.48-.4c.32-.266.48-.6.48-1v-4.2c0-.4-.16-.733-.48-1l-.48-.4c-.32-.266-.64-.4-.96-.4h-4.78c-.24 0-.393-.006-.46-.02a1.318 1.318 0 0 1-.28-.18c-.12-.093-.193-.166-.22-.22a2.52 2.52 0 0 1-.02-.4v-3.16c0-.2.007-.326.02-.38.027-.066.1-.146.22-.24.12-.093.213-.146.28-.16.067-.026.22-.04.46-.04h3.84c.24 0 .394.014.46.04.067.014.16.067.28.16.12.094.187.174.2.24.027.054.04.18.04.38v.38h1.68v-.8c0-.4-.16-.733-.48-1l-.48-.4c-.32-.266-.64-.4-.96-.4h-5.32c-.32 0-.64.134-.96.4l-.48.4c-.32.267-.48.6-.48 1v4.14c0 .307.14.574.42.8l.54.46c.32.267.64.4.96.4Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M64.664 33.9v-5.6h5.72c.32 0 .64-.133.96-.4l.48-.4c.32-.266.48-.6.48-1v-4.8c0-.4-.16-.733-.48-1l-.48-.4c-.32-.266-.64-.4-.96-.4h-7.4v14h1.68Zm0-7v-5.6h4.98c.24 0 .393.014.46.04.067.014.16.067.28.16.12.094.186.174.2.24.026.054.04.18.04.38v3.96c0 .2-.013.334-.04.4-.014.054-.08.127-.2.22-.12.094-.213.154-.28.18-.067.014-.22.02-.46.02h-4.98ZM79.596 19.9l-4.8 14h1.68l1-2.9h6.66l1.04 2.9h1.68l-4.9-14h-2.36Zm1.14 1.2h.08c0 .16.047.354.14.58l2.76 8.02h-5.82l2.7-8.02c.094-.226.14-.42.14-.58Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path
+                                            d="M98.459 22.5h1.68v-.8c0-.4-.16-.733-.48-1l-.48-.4c-.32-.266-.64-.4-.96-.4h-6.44c-.32 0-.64.134-.96.4l-.48.4c-.32.267-.48.6-.48 1v10.4c0 .4.16.734.48 1l.48.4c.32.267.64.4.96.4h6.44c.32 0 .64-.133.96-.4l.48-.4c.32-.266.48-.6.48-1v-.8h-1.68v.38c0 .2-.014.334-.04.4-.013.054-.08.127-.2.22-.12.094-.213.154-.28.18-.067.014-.22.02-.46.02h-4.96c-.24 0-.394-.006-.46-.02a1.318 1.318 0 0 1-.28-.18c-.12-.093-.194-.166-.22-.22a2.52 2.52 0 0 1-.02-.4v-9.56c0-.2.007-.326.02-.38.026-.066.1-.146.22-.24.12-.093.213-.146.28-.16.067-.026.22-.04.46-.04h4.96c.24 0 .393.014.46.04.067.014.16.067.28.16.12.094.187.174.2.24.026.054.04.18.04.38v.38ZM112.081 33.9v-1.4h-7.28v-5h6.16v-1.4h-6.16v-4.8h7.28v-1.4h-8.96v14h8.96Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M148.766.298a1.004 1.004 0 0 0-.67-.294 1.02 1.02 0 0 0-.093-.004H13.832a.999.999 0 0 0-.323.053 1.004 1.004 0 0 0-.712.29L.297 12.658a.992.992 0 0 0-.257.986 1 1 0 0 0-.037.269v34.935a1 1 0 0 0 .753.969.996.996 0 0 0 .576.183h159.671a1 1 0 0 0 1-1l-.001-.06.001-.06V13.914a1 1 0 0 0-.65-.937.97.97 0 0 0-.188-.262L148.766.298Zm10.975 13.82a1 1 0 0 0 .262.19v33.693h-158V13.913c0-.041-.002-.082-.007-.121L13.964 2h133.675l12.102 12.119Z"
+                                            fill="#25ab6f" class="path-green" /></svg> <svg
+                                        id="menu-about-gameplay-controls-keyboard-esc" viewBox="0 0 50 50" fill="none">
+                                        <path
+                                            d="M17.412 33.9v-1.4h-7.28v-5h6.16v-1.4h-6.16v-4.8h7.28v-1.4h-8.96v14h8.96ZM22.533 27.5h4.78c.24 0 .393.014.46.04.067.014.16.067.28.16.12.094.187.174.2.24.027.054.04.18.04.38v3.36c0 .2-.013.334-.04.4-.013.054-.08.127-.2.22-.12.094-.213.154-.28.18-.067.014-.22.02-.46.02h-4.24c-.24 0-.393-.006-.46-.02a1.318 1.318 0 0 1-.28-.18c-.12-.093-.193-.166-.22-.22a2.52 2.52 0 0 1-.02-.4v-.38h-1.68v.8c0 .4.16.734.48 1l.48.4c.32.267.64.4.96.4h5.72c.32 0 .64-.133.96-.4l.48-.4c.32-.266.48-.6.48-1v-4.2c0-.4-.16-.733-.48-1l-.48-.4c-.32-.266-.64-.4-.96-.4h-4.78c-.24 0-.393-.006-.46-.02a1.318 1.318 0 0 1-.28-.18c-.12-.093-.193-.166-.22-.22a2.52 2.52 0 0 1-.02-.4v-3.16c0-.2.007-.326.02-.38.027-.066.1-.146.22-.24.12-.093.213-.146.28-.16.067-.026.22-.04.46-.04h3.84c.24 0 .393.014.46.04.067.014.16.067.28.16.12.094.187.174.2.24.027.054.04.18.04.38v.38h1.68v-.8c0-.4-.16-.733-.48-1l-.48-.4c-.32-.266-.64-.4-.96-.4h-5.32c-.32 0-.64.134-.96.4l-.48.4c-.32.267-.48.6-.48 1v4.14c0 .307.14.574.42.8l.54.46c.32.267.64.4.96.4ZM42.072 22.5h1.68v-.8c0-.4-.16-.733-.48-1l-.48-.4c-.32-.266-.64-.4-.96-.4h-6.44c-.32 0-.64.134-.96.4l-.48.4c-.32.267-.48.6-.48 1v10.4c0 .4.16.734.48 1l.48.4c.32.267.64.4.96.4h6.44c.32 0 .64-.133.96-.4l.48-.4c.32-.266.48-.6.48-1v-.8h-1.68v.38c0 .2-.014.334-.04.4-.014.054-.08.127-.2.22-.12.094-.214.154-.28.18-.067.014-.22.02-.46.02h-4.96c-.24 0-.394-.006-.46-.02a1.318 1.318 0 0 1-.28-.18c-.12-.093-.194-.166-.22-.22a2.52 2.52 0 0 1-.02-.4v-9.56c0-.2.006-.326.02-.38.026-.066.1-.146.22-.24.12-.093.213-.146.28-.16.066-.026.22-.04.46-.04h4.96c.24 0 .393.014.46.04.066.014.16.067.28.16.12.094.186.174.2.24.026.054.04.18.04.38v.38Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M49.657 13.16c.21.183.343.453.343.754V48.88a1 1 0 0 1-.805.98.995.995 0 0 1-.509.14H1.32a.995.995 0 0 1-.581-.187A1 1 0 0 1 0 48.85V13.914c0-.297.13-.564.335-.747a.987.987 0 0 1 .277-.506L13.002.498A1 1 0 0 1 13.867 0H35.95c.056 0 .11.004.163.013.299-.037.611.058.84.286L49.4 12.716a.987.987 0 0 1 .257.444ZM2 48V14.1l.028-.027L14.327 2h21.499l12.146 12.117.028.027V48H2Z"
+                                            fill="#25ab6f" class="path-green" /></svg></div>
+                            </div>
+                            <div class="menu-about-gameplay-controls">
+                                <div class="menu-about-gameplay-controls-inner">
+                                    <p class="section-subHeader"><svg viewBox="0 0 21 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M2.94714 2H19.95H20.95V0H19.95H2.5V2.75373e-05H0.947144V19V20H2.94714V19V2Z" />
+                                            </svg> <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                                            </svg> Touch controls <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                                            </svg> <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                                            </svg></p>
+                                    <p class="menu-about-gameplay-controls-inner-copy copy"><span
+                                            class="copy-highlight">HOLD and MOVE</span> your thumb on the left on-screen
+                                        joystick to control the direction of the Darkstar. PRESS the Darkstar Fury logo
+                                        icon to open the menu. <span class="copy-highlight">TAP or HOLD</span> the right
+                                        on-screen joystick button to fire your lasers.</p>
+                                </div>
+                                <div class="menu-about-gameplay-controls-icons"><svg
+                                        id="menu-about-gameplay-controls-joystick-move" viewBox="0 0 100 99"
+                                        fill="none">
+                                        <path
+                                            d="M61.242 3.354c-8.319-1.793-13.09-1.819-22.055.002l-.398-1.96c9.22-1.873 14.273-1.85 22.875.003l-.422 1.955Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M59.988 48.967c0 5.527-4.477 10.007-10 10.007s-10-4.48-10-10.007c0-5.526 4.477-10.006 10-10.006s10 4.48 10 10.006Zm-2 0c0 4.423-3.583 8.007-8 8.007s-8-3.584-8-8.007 3.583-8.006 8-8.006 8 3.583 8 8.006Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M89.988 48.967c0 22.106-17.909 40.026-40 40.026-22.092 0-40-17.92-40-40.026 0-22.105 17.908-40.025 40-40.025 22.091 0 40 17.92 40 40.025Zm-2 0c0 21.002-17.015 38.026-38 38.026-20.986 0-38-17.024-38-38.026 0-21.002 17.014-38.025 38-38.025 20.985 0 38 17.023 38 38.025Z"
+                                            fill="#25ab6f" class="path-green" />
+                                        <path
+                                            d="M1.513 37.779C.503 42.227-.004 45.743 0 49.27c.005 3.528.52 7.022 1.512 11.427l1.951-.439C2.49 55.93 2.004 52.592 2 49.27c-.004-3.323.471-6.68 1.463-11.048l-1.95-.442ZM97.647 49.274c.009-3.31-.516-6.659-1.628-11.027l1.938-.494c1.135 4.459 1.7 7.986 1.69 11.526-.008 3.539-.59 7.039-1.689 11.442l-1.94-.485c1.08-4.325 1.621-7.65 1.63-10.962ZM38.744 96.97c4.257 1.07 7.68 1.627 11.213 1.632 3.53.005 7.125-.543 11.726-1.629l-.46-1.946c-4.524 1.068-7.95 1.58-11.263 1.575-3.311-.004-6.559-.524-10.729-1.572l-.487 1.94Z"
+                                            fill="#ff3838" class="path-red" /></svg> <svg
+                                        id="menu-about-gameplay-controls-joystick-menu" viewBox="0 0 80 81"
+                                        fill="#ff3838">
+                                        <mask id="a" fill="#ffffff">
+                                            <path
+                                                d="m61.684 51.42 4.29 6.495.024.018-.016-.004.008.014-.024-.018-7.536-1.733-1.268.778-7.19-1.675a1.796 1.796 0 0 1-1.353-1.43l-.185-1.015-.705-.49a1.967 1.967 0 0 1-.802-1.237c-.134-.684-.325-1.687-.464-2.451a2.225 2.225 0 0 0-1.198-1.599c-1.217-.603-2.664.165-2.863 1.52-.101.7.13 1.406.625 1.904.544.55 1.252 1.277 1.734 1.776.354.366.551.857.551 1.367v.865l.723.73c.504.508.659 1.27.398 1.938l-2.713 6.931-1.354.613-2.86 7.253V72l-.006-.014-.006.014v-.03l-2.86-7.253-1.354-.613-2.713-6.93c-.26-.67-.105-1.43.398-1.94l.723-.73v-.864c0-.51.197-1.001.551-1.367a196.66 196.66 0 0 1 1.734-1.776 2.237 2.237 0 0 0 .625-1.904c-.2-1.355-1.644-2.123-2.863-1.52a2.223 2.223 0 0 0-1.198 1.599c-.137.764-.33 1.765-.464 2.45a1.954 1.954 0 0 1-.802 1.237l-.704.491-.186 1.015a1.793 1.793 0 0 1-1.353 1.43l-7.19 1.675-1.268-.778-7.536 1.733-.024.018.008-.014-.016.004.024-.018 4.29-6.495-.267-1.473 4.11-6.19a1.776 1.776 0 0 1 1.806-.767l1.005.187.704-.491c.419-.29.93-.404 1.43-.318.68.119 1.676.294 2.432.437a2.192 2.192 0 0 0 1.905-.561l1.342-1.263c.85-.8.85-2.16 0-2.96l-1.342-1.263a2.189 2.189 0 0 0-1.907-.56c-.756.142-1.752.317-2.432.436a1.924 1.924 0 0 1-1.428-.318l-.704-.49-1.005.186c-.7.131-1.41-.17-1.806-.768l-4.112-6.189.267-1.473-4.29-6.495-.024-.018.016.004-.008-.014.024.018 7.536 1.733 1.268-.778 7.19 1.675c.692.16 1.224.724 1.353 1.43l.185 1.015.705.49c.416.29.705.733.802 1.235.134.686.325 1.69.464 2.453a2.225 2.225 0 0 0 1.198 1.599c1.217.603 2.664-.165 2.863-1.52a2.234 2.234 0 0 0-.623-1.902c-.5-.504-1.135-1.159-1.61-1.648l-.126-.13a1.966 1.966 0 0 1-.551-1.37v-.864l-.723-.73a1.818 1.818 0 0 1-.398-1.938l2.713-6.931 1.354-.613 2.86-7.253V7l.006.014.006-.014v.03l2.864 7.253 1.354.613 2.713 6.93c.26.67.105 1.43-.398 1.94l-.723.73v.864c0 .512-.197 1.003-.551 1.369-.484.5-1.19 1.229-1.736 1.777a2.234 2.234 0 0 0-.623 1.903c.2 1.355 1.644 2.123 2.863 1.52a2.223 2.223 0 0 0 1.198-1.599c.137-.766.33-1.767.464-2.453.097-.502.386-.945.802-1.234l.704-.491.186-1.015a1.793 1.793 0 0 1 1.353-1.43l7.19-1.675 1.268.778 7.536-1.733.024-.018-.008.014.016-.004-.024.018-4.29 6.495.267 1.473-4.112 6.19a1.776 1.776 0 0 1-1.806.767l-1.005-.187-.705.491c-.416.29-.927.404-1.427.318-.68-.119-1.676-.294-2.432-.437a2.189 2.189 0 0 0-1.907.561l-1.342 1.263c-.85.8-.85 2.16 0 2.96l1.342 1.263c.512.48 1.218.69 1.905.56.756-.142 1.752-.317 2.432-.436.5-.086 1.011.028 1.43.318l.704.49 1.005-.186c.7-.131 1.41.17 1.806.768l4.11 6.189-.267 1.473Z"
+                                                class="path-red" />
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M80 40.025c0 22.106-17.909 40.026-40 40.026S0 62.13 0 40.024C0 17.92 17.909 0 40 0s40 17.92 40 40.025Zm-2 0c0 21.002-17.014 38.026-38 38.026S2 61.026 2 40.024C2 19.023 19.014 2 40 2s38 17.023 38 38.025Z"
+                                                class="path-green" />
+                                        </mask>
+                                        <path
+                                            d="m61.684 51.42 4.29 6.495.024.018-.016-.004.008.014-.024-.018-7.536-1.733-1.268.778-7.19-1.675a1.796 1.796 0 0 1-1.353-1.43l-.185-1.015-.705-.49a1.967 1.967 0 0 1-.802-1.237c-.134-.684-.325-1.687-.464-2.451a2.225 2.225 0 0 0-1.198-1.599c-1.217-.603-2.664.165-2.863 1.52-.101.7.13 1.406.625 1.904.544.55 1.252 1.277 1.734 1.776.354.366.551.857.551 1.367v.865l.723.73c.504.508.659 1.27.398 1.938l-2.713 6.931-1.354.613-2.86 7.253V72l-.006-.014-.006.014v-.03l-2.86-7.253-1.354-.613-2.713-6.93c-.26-.67-.105-1.43.398-1.94l.723-.73v-.864c0-.51.197-1.001.551-1.367a196.66 196.66 0 0 1 1.734-1.776 2.237 2.237 0 0 0 .625-1.904c-.2-1.355-1.644-2.123-2.863-1.52a2.223 2.223 0 0 0-1.198 1.599c-.137.764-.33 1.765-.464 2.45a1.954 1.954 0 0 1-.802 1.237l-.704.491-.186 1.015a1.793 1.793 0 0 1-1.353 1.43l-7.19 1.675-1.268-.778-7.536 1.733-.024.018.008-.014-.016.004.024-.018 4.29-6.495-.267-1.473 4.11-6.19a1.776 1.776 0 0 1 1.806-.767l1.005.187.704-.491c.419-.29.93-.404 1.43-.318.68.119 1.676.294 2.432.437a2.192 2.192 0 0 0 1.905-.561l1.342-1.263c.85-.8.85-2.16 0-2.96l-1.342-1.263a2.189 2.189 0 0 0-1.907-.56c-.756.142-1.752.317-2.432.436a1.924 1.924 0 0 1-1.428-.318l-.704-.49-1.005.186c-.7.131-1.41-.17-1.806-.768l-4.112-6.189.267-1.473-4.29-6.495-.024-.018.016.004-.008-.014.024.018 7.536 1.733 1.268-.778 7.19 1.675c.692.16 1.224.724 1.353 1.43l.185 1.015.705.49c.416.29.705.733.802 1.235.134.686.325 1.69.464 2.453a2.225 2.225 0 0 0 1.198 1.599c1.217.603 2.664-.165 2.863-1.52a2.234 2.234 0 0 0-.623-1.902c-.5-.504-1.135-1.159-1.61-1.648l-.126-.13a1.966 1.966 0 0 1-.551-1.37v-.864l-.723-.73a1.818 1.818 0 0 1-.398-1.938l2.713-6.931 1.354-.613 2.86-7.253V7l.006.014.006-.014v.03l2.864 7.253 1.354.613 2.713 6.93c.26.67.105 1.43-.398 1.94l-.723.73v.864c0 .512-.197 1.003-.551 1.369-.484.5-1.19 1.229-1.736 1.777a2.234 2.234 0 0 0-.623 1.903c.2 1.355 1.644 2.123 2.863 1.52a2.223 2.223 0 0 0 1.198-1.599c.137-.766.33-1.767.464-2.453.097-.502.386-.945.802-1.234l.704-.491.186-1.015a1.793 1.793 0 0 1 1.353-1.43l7.19-1.675 1.268.778 7.536-1.733.024-.018-.008.014.016-.004-.024.018-4.29 6.495.267 1.473-4.112 6.19a1.776 1.776 0 0 1-1.806.767l-1.005-.187-.705.491c-.416.29-.927.404-1.427.318-.68-.119-1.676-.294-2.432-.437a2.189 2.189 0 0 0-1.907.561l-1.342 1.263c-.85.8-.85 2.16 0 2.96l1.342 1.263c.512.48 1.218.69 1.905.56.756-.142 1.752-.317 2.432-.436.5-.086 1.011.028 1.43.318l.704.49 1.005-.186c.7-.131 1.41.17 1.806.768l4.11 6.189-.267 1.473Z"
+                                            stroke="#ff3838" stroke-width="4" mask="url(#a)" class="path-green" />
+                                        <path clip-rule="evenodd"
+                                            d="M80 40.025c0 22.106-17.909 40.026-40 40.026S0 62.13 0 40.024C0 17.92 17.909 0 40 0s40 17.92 40 40.025Zm-2 0c0 21.002-17.014 38.026-38 38.026S2 61.026 2 40.024C2 19.023 19.014 2 40 2s38 17.023 38 38.025Z"
+                                            stroke="#25ab6f" stroke-width="4" mask="url(#a)" class="path-green" />
+                                    </svg> <svg id="menu-about-gameplay-controls-joystick-fire" viewBox="0 0 101 100"
+                                        fill="none">
+                                        <circle cx="50" cy="50" r="10" fill="#ff3838" class="path-red" />
+                                        <path
+                                            d="m100.264 51-11 4v-8l11 4ZM0 50l11-4v8L0 50ZM50 0l4 11h-8l4-11ZM50 101l-4-11h8l-4 11Z"
+                                            fill="#ff3838" class="path-red" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M50.264 88.264c20.987 0 38-17.013 38-38s-17.013-38-38-38-38 17.013-38 38 17.013 38 38 38Zm0 2c22.092 0 40-17.908 40-40 0-22.091-17.908-40-40-40-22.091 0-40 17.909-40 40 0 22.092 17.909 40 40 40Z"
+                                            fill="#25ab6f" class="path-green" /></svg></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="menu-about-items" class="menu-about-section">
+                        <div class="menu-about-section-bg bg-shape-octa">
+                            <div class="bg-shape-octa-corners-top"></div>
+                            <div class="bg-shape-octa-corners-bottom"></div>
+                            <div class="menu-about-section-title">
+                                <div class="menu-about-section-title-headline">
+                                    <div class="menu-about-section-title-headline-icons"><svg viewBox="0 0 9 9"
+                                            fill="none">
+                                            <path
+                                                d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                            </svg> <svg viewBox="0 0 9 9" fill="none">
+                                            <path
+                                                d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                            </svg></div>
+                                    <p class="menu-about-section-title-subline">Ken to Rei</p>
+                                    <div class="menu-about-section-title-headline-icons"><svg viewBox="0 0 9 9"
+                                            fill="none">
+                                            <path
+                                                d="M4.43 8.87H1.77C.79 8.87 0 8.08 0 7.1V1.77C0 .79.79 0 1.77 0h2.66l4.43 4.43" />
+                                            </svg> <svg viewBox="0 0 9 9" fill="none">
+                                            <path
+                                                d="M4.43 8.87H1.77C.79 8.87 0 8.08 0 7.1V1.77C0 .79.79 0 1.77 0h2.66l4.43 4.43" />
+                                            </svg></div>
+                                </div><span class="menu-about-section-title-caption">Swords and Spirits</span>
+                            </div>
+                            <p class="section-copy">During your journey through the galaxies, you will encounter
+                                powerful enhancements. Some represent unique techniques, aiding you in mastering the art
+                                of the sword. Strategically collect these to customize your combat style and conquer
+                                obstacles. Others embody the wisdom of ancient warrior spirits. Gather these to bolster
+                                your resilience and increase your chances of triumph in the interplanetary saga.</p>
+                            <div id="menu-about-items-list">
+                                <div id="menu-about-items-list-swords">
+                                    <p class="section-subHeader"><svg viewBox="0 0 21 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M2.94714 2H19.95H20.95V0H19.95H2.5V2.75373e-05H0.947144V19V20H2.94714V19V2Z" />
+                                            </svg> <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                                            </svg> Swords <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                                            </svg> <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                                            </svg></p>
+                                    <div class="menu-about-items-list-item">
+                                        <p class="copy"><span class="copy-highlight">太刀 Tachi:</span> A swift single
+                                            laser. Perfect for precise long-range attacks.</p>
+                                        <div class="menu-about-items-list-item-img-mask"><img
+                                                id="menu-about-items-list-item-img-laser-single"
+                                                class="menu-about-items-list-item-img" alt="item laser single"></div>
+                                    </div>
+                                    <div class="menu-about-items-list-item">
+                                        <p class="copy"><span class="copy-highlight">大小 Daish<span
+                                                    class="menu-about-copy-hypen lowercase">o</span>:</span> A double
+                                            laser assault. Striking,fast and powerfull.</p>
+                                        <div class="menu-about-items-list-item-img-mask"><img
+                                                id="menu-about-items-list-item-img-laser-double"
+                                                class="menu-about-items-list-item-img" alt="item laser double"></div>
+                                    </div>
+                                    <div class="menu-about-items-list-item">
+                                        <p class="copy"><span class="copy-highlight">大太刀 Odachi:</span> A fatal laser
+                                            beam. Causing high damage at short range.</p>
+                                        <div class="menu-about-items-list-item-img-mask"><img
+                                                id="menu-about-items-list-item-img-laser-beam"
+                                                class="menu-about-items-list-item-img" alt="item laser beam"></div>
+                                    </div>
+                                </div>
+                                <div id="menu-about-items-list-spirits">
+                                    <p class="section-subHeader"><svg viewBox="0 0 21 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M2.94714 2H19.95H20.95V0H19.95H2.5V2.75373e-05H0.947144V19V20H2.94714V19V2Z" />
+                                            </svg> <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                                            </svg> Spirits <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                                            </svg> <svg viewBox="0 0 20 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                                            </svg></p>
+                                    <div class="menu-about-items-list-item">
+                                        <p class="copy"><span class="copy-highlight">体力 Tairyoku:</span> Restores health
+                                            and vitality during the ongoing battles.</p>
+                                        <div class="menu-about-items-list-item-img-mask"><img
+                                                id="menu-about-items-list-item-img-health"
+                                                class="menu-about-items-list-item-img" alt="item health"></div>
+                                    </div>
+                                    <div class="menu-about-items-list-item">
+                                        <p class="copy"><span class="copy-highlight">シールド Shīrudo:</span> Provides
+                                            temporary defensive barrier against enemy attacks.</p>
+                                        <div class="menu-about-items-list-item-img-mask"><img
+                                                id="menu-about-items-list-item-img-shield"
+                                                class="menu-about-items-list-item-img" alt="item shield"></div>
+                                    </div>
+                                    <div class="menu-about-items-list-item">
+                                        <p class="copy"><span class="copy-highlight">ライフ Raifu:</span> Grants an
+                                            additional life to last longer on the battlefield.</p>
+                                        <div class="menu-about-items-list-item-img-mask"><img
+                                                id="menu-about-items-list-item-img-life"
+                                                class="menu-about-items-list-item-img" alt="item life"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="menu-about-contact" class="menu-about-section">
+                        <div class="menu-about-section-bg bg-shape-octa">
+                            <div class="bg-shape-octa-corners-top"></div>
+                            <div class="bg-shape-octa-corners-bottom"></div>
+                            <div class="menu-about-section-title">
+                                <div class="menu-about-section-title-headline">
+                                    <div class="menu-about-section-title-headline-icons"><svg viewBox="0 0 9 9"
+                                            fill="none">
+                                            <path
+                                                d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                            </svg> <svg viewBox="0 0 9 9" fill="none">
+                                            <path
+                                                d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                            </svg> <svg viewBox="0 0 9 9" fill="none">
+                                            <path
+                                                d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                            </svg></div>
+                                    <p class="menu-about-section-title-subline">Ky<span
+                                            class="menu-about-copy-hypen uppercase">o</span>d<span
+                                            class="menu-about-copy-hypen uppercase">o</span></p>
+                                    <div class="menu-about-section-title-headline-icons"><svg viewBox="0 0 9 9"
+                                            fill="none">
+                                            <path
+                                                d="M4.43 8.87H1.77C.79 8.87 0 8.08 0 7.1V1.77C0 .79.79 0 1.77 0h2.66l4.43 4.43" />
+                                            </svg> <svg viewBox="0 0 9 9" fill="none">
+                                            <path
+                                                d="M4.43 8.87H1.77C.79 8.87 0 8.08 0 7.1V1.77C0 .79.79 0 1.77 0h2.66l4.43 4.43" />
+                                            </svg> <svg viewBox="0 0 9 9" fill="none">
+                                            <path
+                                                d="M4.43 8.87H1.77C.79 8.87 0 8.08 0 7.1V1.77C0 .79.79 0 1.77 0h2.66l4.43 4.43" />
+                                            </svg></div>
+                                </div><span class="menu-about-section-title-caption">Credits and contact</span>
+                            </div>
+                            <p class="section-copy">Darkstar Fury is independently crafted and produced by <a
+                                    class="link" href="https://www.patrickheintzmann.com" target="_blank">Patrick
+                                    Heintzmann</a>.<br>The soundtrack is graciously provided by <a class="link"
+                                    href="https://nightride.fm/" target="_blank">Nightride.FM</a>, an independent
+                                synthwave internet radio station dedicated to promoting new artists and advancing the
+                                synthwave genre as a whole.<br>Special thanks to <a class="link"
+                                    href="https://triangularboy.net/" target="_blank">Luis Ángel Uribe</a> for his
+                                contribution to the logo design, to <a class="link" href="https://pebdesign.de/"
+                                    target="_blank">Sasha Eghtesadi Bahrami</a> for helpful Blender insights, and to <a
+                                    class="link" href="https://freesound.org/people/Speedenza/"
+                                    target="_blank">Speedenza</a> and <a class="link"
+                                    href="https://freesound.org/people/The_Sample_Workshop/"
+                                    target="_blank">TheSampleWorkshop</a> for their SFX contributions.</p>
+                            <p class="section-subHeader"><svg viewBox="0 0 21 20" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M2.94714 2H19.95H20.95V0H19.95H2.5V2.75373e-05H0.947144V19V20H2.94714V19V2Z" />
+                                    </svg> <svg viewBox="0 0 20 20" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                                    </svg> Contact <svg viewBox="0 0 20 20" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                                    </svg> <svg viewBox="0 0 20 20" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                                    </svg></p>
+                            <p class="menu-about-contact-copy"><span><a class="link"
+                                        href="mailto:darkstarFuryGame@gmail.com"><svg id="menu-about-contact-icon-mail"
+                                            viewBox="0 0 31 20" fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M2 7.07107L5.82843 3.24264L9.29289 6.70711C9.38877 6.80298 9.49927 6.87532 9.61722 6.92412C9.73512 6.97301 9.86441 7 10 7H19.9979H20C20.2664 7 20.5085 6.89581 20.6877 6.72596L24.612 3.02625L28.9497 7.36396C28.9661 7.3803 28.9828 7.39595 29 7.41092V18H2L2 7.07107ZM19.6029 5L22.785 2H21.5H7.41421L10.4142 5H19.6029ZM21.5 0H24C24.1356 0 24.2649 0.0269855 24.3828 0.0758788C24.5007 0.124679 24.6112 0.197017 24.7071 0.292893L30.364 5.94975C30.4232 6.00896 30.4734 6.07375 30.5147 6.14243C30.8055 6.31733 31 6.63594 31 7V18V20H29H2H1H0V7C0 6.94142 0.00503731 6.88401 0.0147024 6.82819C-0.0388471 6.51866 0.0538831 6.18876 0.292893 5.94975L5.94975 0.292899C6.18875 0.0538929 6.51864 -0.0388381 6.82817 0.014706C6.884 0.00503855 6.94141 0 7 0H21.5Z" />
+                                            </svg> darkstarFuryGame@gmail.com</a></span></p>
+                        </div>
+                    </div>
+                    <div id="menu-about-content-copyright">
+                        <div class="menu-about-section-bg">
+                            <p id="menu-about-content-copyright-copy" class="copy">© 2025 Darkstar Fury and <a
+                                    class="link" href="https://www.patrickheintzmann.com" target="_blank">Patrick
+                                    Heintzmann</a>. Music by <a class="link" href="https://nightride.fm/"
+                                    target="_blank">NightRideFM</a>. All rights reserved.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="menu-highscores" class="component"><button id="menu-highscores-close-btn" class="btn-close"
+                    aria-label="highscores close">
+                    <div class="btn-close-bg"></div><svg class="btn-border" viewBox="0 0 56 39" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M2 11.9197V24.5135V36.7634H42.6691C42.6977 36.7238 42.7295 36.6859 42.7644 36.65L47.8739 31.4013L52.9833 26.1525C53.0056 26.1296 53.0286 26.1081 53.0524 26.0879L53.0525 2.01344L11.7073 2.01344C11.6862 2.01344 11.6653 2.01279 11.6446 2.0115L6.80805 6.98023L2 11.9197ZM11.4879 0.0375825C11.5585 0.0217772 11.6319 0.0134384 11.7073 0.0134384H54C54.0171 0.0134384 54.034 0.0138654 54.0509 0.0147093L55.0525 0.0147131L55.0524 26.5122C55.0524 26.8935 54.839 27.225 54.525 27.3937C54.4847 27.4621 54.4358 27.5266 54.3783 27.5857L49.2688 32.8345L44.1594 38.0832C44.0657 38.1794 43.958 38.2522 43.843 38.3016C43.6653 38.5793 43.3541 38.7634 43 38.7634H1.31315C1.00487 38.7634 0.729178 38.6239 0.54574 38.4046C0.221792 38.2391 0 37.9022 0 37.5135V24.5135V11.5135C0 11.2291 0.118734 10.9724 0.309338 10.7903L5.41303 5.54708L10.5236 0.296816C10.7847 0.0285267 11.1559 -0.0578842 11.4879 0.0375825Z" />
+                        </svg> <svg class="btn-close-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="m8.766 10.18 6.79 6.79 1.415-1.414-6.794-6.793 6.97-6.996L15.732.355 8.763 7.35 1.707.293.293 1.707 7.35 8.766.584 15.558l1.417 1.411 6.765-6.79Z" />
+                        </svg>
+                </button>
+                <div id="menu-highscores-content">
+                    <div id="menu-highscores-content-header">
+                        <div id="menu-highscores-content-header-headline">
+                            <div class="menu-highscores-content-header-headline-icons"><svg
+                                    class="menu-about-intro-scroll-icon" viewBox="0 0 20 8" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M4.28429 8H0L2.99493 0H7.27923L4.28429 8ZM10.6396 8H6.35534L9.36043 0H13.6447L10.6396 8ZM12.7208 8H17.0051L20 0H15.7158L12.7208 8Z" />
+                                    </svg></div>
+                            <p id="menu-highscores-content-header-headline-copy">Highscores</p>
+                            <div class="menu-highscores-content-header-headline-icons"><svg viewBox="0 0 20 8"
+                                    fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M4.28429 0L0 0L2.99493 8L7.27923 8L4.28429 0ZM10.6396 0L6.35534 0L9.36043 8L13.6447 8L10.6396 0ZM12.7208 0L17.0051 0L20 8L15.7158 8L12.7208 0Z" />
+                                    </svg></div>
+                        </div><span id="menu-highscores-content-header-subline">No guts no glory</span>
+                        <p id="menu-highscores-content-header-copy" class="copy">Beat the game to earn your
+                            place.<br>Complete Darkstar Fury to auto-submit your score.</p>
+                    </div>
+                    <div id="menu-highscores-list">
+                        <div id="menu-highscores-list-bg" class="bg-shape-octa">
+                            <div class="bg-shape-octa-corners-top"></div>
+                            <div class="bg-shape-octa-corners-bottom"></div>
+                        </div>
+                        <div id="menu-highscores-list-icons"><svg class="menu-highscores-list-icon" viewBox="0 0 21 20"
+                                fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M2.94714 2H19.95H20.95V0H19.95H2.5V2.75373e-05H0.947144V19V20H2.94714V19V2Z" />
+                                </svg> <svg class="menu-highscores-list-icon" viewBox="0 0 20 20" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                                </svg> <svg class="menu-highscores-list-icon" viewBox="0 0 20 20" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                                </svg> <svg class="menu-highscores-list-icon" viewBox="0 0 20 20" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                                </svg></div>
+                        <div id="menu-highscores-list-header">
+                            <p class="menu-highscores-list-header-item">rank</p>
+                            <p class="menu-highscores-list-header-item">Alias</p>
+                            <p class="menu-highscores-list-header-item">Callsign</p>
+                            <p class="menu-highscores-list-header-item">Score</p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html" alt="callsign icon">
+                            </div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html" alt="callsign icon">
+                            </div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html"
+                                    alt="highscores callsign"></div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html"
+                                    alt="highscores callsign"></div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html"
+                                    alt="highscores callsign"></div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html"
+                                    alt="highscores callsign"></div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html"
+                                    alt="highscores callsign"></div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html"
+                                    alt="highscores callsign"></div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html"
+                                    alt="highscores callsign"></div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                        <div class="menu-highscores-list-item">
+                            <p class="menu-highscores-list-item-rank copy"></p>
+                            <p class="menu-highscores-list-item-name copy"></p>
+                            <div class="menu-highscores-list-item-callsign"><img
+                                    class="menu-highscores-list-item-callsign-img" src="index.html"
+                                    alt="highscores callsign"></div>
+                            <p class="menu-highscores-list-item-score copy"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="setup" class="screen"><button id="setup-close-btn" class="btn-close" aria-label="setup close">
+                <div class="btn-close-bg"></div><svg class="btn-border" viewBox="0 0 56 39" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M2 11.9197V24.5135V36.7634H42.6691C42.6977 36.7238 42.7295 36.6859 42.7644 36.65L47.8739 31.4013L52.9833 26.1525C53.0056 26.1296 53.0286 26.1081 53.0524 26.0879L53.0525 2.01344L11.7073 2.01344C11.6862 2.01344 11.6653 2.01279 11.6446 2.0115L6.80805 6.98023L2 11.9197ZM11.4879 0.0375825C11.5585 0.0217772 11.6319 0.0134384 11.7073 0.0134384H54C54.0171 0.0134384 54.034 0.0138654 54.0509 0.0147093L55.0525 0.0147131L55.0524 26.5122C55.0524 26.8935 54.839 27.225 54.525 27.3937C54.4847 27.4621 54.4358 27.5266 54.3783 27.5857L49.2688 32.8345L44.1594 38.0832C44.0657 38.1794 43.958 38.2522 43.843 38.3016C43.6653 38.5793 43.3541 38.7634 43 38.7634H1.31315C1.00487 38.7634 0.729178 38.6239 0.54574 38.4046C0.221792 38.2391 0 37.9022 0 37.5135V24.5135V11.5135C0 11.2291 0.118734 10.9724 0.309338 10.7903L5.41303 5.54708L10.5236 0.296816C10.7847 0.0285267 11.1559 -0.0578842 11.4879 0.0375825Z" />
+                    </svg> <svg class="btn-close-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="m8.766 10.18 6.79 6.79 1.415-1.414-6.794-6.793 6.97-6.996L15.732.355 8.763 7.35 1.707.293.293 1.707 7.35 8.766.584 15.558l1.417 1.411 6.765-6.79Z" />
+                    </svg>
+            </button>
+            <div id="setup-content">
+                <div id="setup-content-header">
+                    <div id="setup-content-header-headline">
+                        <div class="setup-content-header-headline-icons"><svg class="menu-about-intro-scroll-icon"
+                                viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 8H0L2.99493 0H7.27923L4.28429 8ZM10.6396 8H6.35534L9.36043 0H13.6447L10.6396 8ZM12.7208 8H17.0051L20 0H15.7158L12.7208 8Z" />
+                                </svg></div>
+                        <p id="setup-content-header-headline-copy">Profile</p>
+                        <div class="setup-content-header-headline-icons"><svg viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 0L0 0L2.99493 8L7.27923 8L4.28429 0ZM10.6396 0L6.35534 0L9.36043 8L13.6447 8L10.6396 0ZM12.7208 0L17.0051 0L20 8L15.7158 8L12.7208 0Z" />
+                                </svg></div>
+                    </div><span id="setup-content-header-subline">Craft your aura</span>
+                </div>
+                <div id="setup-content-inner">
+                    <div id="setup-content-bg" class="bg-shape-octa">
+                        <div class="bg-shape-octa-corners-top"></div>
+                        <div class="bg-shape-octa-corners-bottom"></div>
+                    </div>
+                    <div id="setup-content-inner-icons"><svg class="setup-content-inner-icon" viewBox="0 0 21 20"
+                            fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2.94714 2H19.95H20.95V0H19.95H2.5V2.75373e-05H0.947144V19V20H2.94714V19V2Z" /></svg>
+                        <svg class="setup-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                            </svg> <svg class="setup-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                            </svg> <svg class="setup-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                            </svg></div>
+                    <div class="setup-content-item">
+                        <h2 class="setup-content-item-headline">Enter Your Alias:</h2>
+                        <p class="setup-content-item-subline">Represent you on the highscore.</p>
+                        <div id="setup-content-name">
+                            <p id="setup-content-name-headline" class="copy">Name:</p><input
+                                id="setup-content-name-input" type="text" value="John Doe" name="playerName"
+                                maxlength="10">
+                            <div id="setup-content-name-copy">
+                                <p id="setup-content-name-copy-text" class="copy">John Doe</p>
+                                <p id="setup-content-name-copy-cursor"></p>
+                                <div id="setup-content-name-copy-chars">
+                                    <p id="setup-content-name-copy-chars-current">07</p>
+                                    <p id="setup-content-name-copy-chars-seperator">/</p>
+                                    <p id="setup-content-name-copy-chars-total">10</p>
+                                </div>
+                                <div id="setup-content-name-copy-line"></div>
+                            </div>
+                        </div>
+                        <div id="setup-content-callsign">
+                            <p id="setup-content-callsign-headline" class="copy">Callsign:</p>
+                            <div id="setup-content-callsign-container"><button
+                                    class="setup-content-callsign-btn btn-check" direction="left">
+                                    <div class="btn-check-bg left"></div><svg class="btn-border" viewBox="0 0 40 40"
+                                        fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M11.314.007a.811.811 0 0 1 .043-.001h27.747l.05.001.046-.001a.8.8 0 0 1 .8.8V39.2a.8.8 0 0 1-.8.8H.822a.8.8 0 0 1-.8-.8V11.173a.81.81 0 0 1 .22-.765L10.664.227a.789.789 0 0 1 .65-.22ZM1.622 11.298v27.103H38.4V1.606H11.542l-9.92 9.692Z" />
+                                        </svg> <svg class="btn-check-marker left" viewBox="0 0 9 9" fill="none">
+                                        <path
+                                            d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                        </svg>
+                                </button>
+                                <div id="setup-content-callsign-container-icon"><img
+                                        id="setup-content-callsign-container-icon-img" class="callsign-index-0"
+                                        src="index.html" alt="callsign icon"></div>
+                                <div id="setup-content-callsign-indicator">
+                                    <div class="callsign-indicator is-active"></div>
+                                    <div class="callsign-indicator"></div>
+                                    <div class="callsign-indicator"></div>
+                                    <div class="callsign-indicator"></div>
+                                </div><button class="setup-content-callsign-btn btn-check" direction="right">
+                                    <div class="btn-check-bg right"></div><svg class="btn-border" viewBox="0 0 40 40"
+                                        fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M28.686 39.994a.789.789 0 0 1-.043.001H.896l-.05-.001A.8.8 0 0 1 0 39.195V.8A.8.8 0 0 1 .8 0H39.179a.8.8 0 0 1 .8.8v28.028a.81.81 0 0 1-.222.765l-10.42 10.181a.789.789 0 0 1-.65.22Zm9.693-11.291V1.6H1.6v36.795h26.859l9.92-9.692Z" />
+                                        </svg> <svg class="btn-check-marker right" viewBox="0 0 9 9" fill="none">
+                                        <path
+                                            d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                        </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="setup-content-item">
+                        <h2 class="setup-content-item-headline">Select your Station:</h2>
+                        <p class="setup-content-item-subline">Change anytime from the in-game menu.</p>
+                        <div class="setup-content-item-station">
+                            <p class="setup-content-item-station-copy copy">Nightride FM</p>
+                            <div class="setup-content-item-station-equalizer is-active">
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                            </div><button class="setup-content-item-station-btn btn-select is-active"
+                                station="nightride">
+                                <div class="btn-select-bg"></div><svg class="btn-border" viewBox="0 0 90 40"
+                                    fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M1 40a1 1 0 0 1-1-1L.003 1.087l.001-.043V1a1 1 0 0 1 1-1h87c.181 0 .352.049.5.134a1 1 0 0 1 1.5.866v25.419a.99.99 0 0 1-.304.799l-5.562 5.52-6.92 6.962c-.26.26-.627.35-.96.266A1.001 1.001 0 0 1 76 40H1Zm87.004-13.916V2h-86L2 38h74c.028 0 .056.001.084.004l6.629-6.67.005-.004 5.285-5.246Z" />
+                                    </svg> <span class="btn-select-copy">select</span>
+                            </button>
+                        </div>
+                        <div class="setup-content-item-station">
+                            <p class="setup-content-item-station-copy copy">Darksynth FM</p>
+                            <div class="setup-content-item-station-equalizer">
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                            </div><button class="setup-content-item-station-btn btn-select" station="darksynth">
+                                <div class="btn-select-bg"></div><svg class="btn-border" viewBox="0 0 90 40"
+                                    fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M1 40a1 1 0 0 1-1-1L.003 1.087l.001-.043V1a1 1 0 0 1 1-1h87c.181 0 .352.049.5.134a1 1 0 0 1 1.5.866v25.419a.99.99 0 0 1-.304.799l-5.562 5.52-6.92 6.962c-.26.26-.627.35-.96.266A1.001 1.001 0 0 1 76 40H1Zm87.004-13.916V2h-86L2 38h74c.028 0 .056.001.084.004l6.629-6.67.005-.004 5.285-5.246Z" />
+                                    </svg> <span class="btn-select-copy">select</span>
+                            </button>
+                        </div>
+                        <div class="setup-content-item-station">
+                            <p class="setup-content-item-station-copy copy">Horrorsynth FM</p>
+                            <div class="setup-content-item-station-equalizer">
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                            </div><button class="setup-content-item-station-btn btn-select" station="horrorsynth">
+                                <div class="btn-select-bg"></div><svg class="btn-border" viewBox="0 0 90 40"
+                                    fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M1 40a1 1 0 0 1-1-1L.003 1.087l.001-.043V1a1 1 0 0 1 1-1h87c.181 0 .352.049.5.134a1 1 0 0 1 1.5.866v25.419a.99.99 0 0 1-.304.799l-5.562 5.52-6.92 6.962c-.26.26-.627.35-.96.266A1.001 1.001 0 0 1 76 40H1Zm87.004-13.916V2h-86L2 38h74c.028 0 .056.001.084.004l6.629-6.67.005-.004 5.285-5.246Z" />
+                                    </svg> <span class="btn-select-copy">select</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="setup-content-item-nightride" class="setup-content-item">
+                        <div id="setup-content-nightride-marquee">
+                            <p id="setup-content-nightride-marquee-a"
+                                class="setup-content-nightrideFM-content-marquee copy"></p>
+                            <p id="setup-content-nightride-marquee-b"
+                                class="setup-content-nightrideFM-content-marquee copy"></p>
+                        </div>
+                    </div>
+                </div><button id="setup-ready-btn" class="btn" aria-label="setup ready">
+                    <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 110 39" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M11.7744 2L6.80264 6.9718L2 11.8927V24.5V36.7499H96.3231L107.053 26.2092V2H11.7744ZM0.146595 10.9784C0.188876 10.9037 0.241233 10.8333 0.303662 10.7693L5.41422 5.53293L5.42272 5.52422L5.42277 5.52428L10.6037 0.343386C10.7549 0.192184 10.9411 0.100786 11.1347 0.068818C11.2479 0.024394 11.3711 0 11.5 0H107.5C107.517 0 107.533 0.000410072 107.55 0.0012207H109.053V26.5C109.053 26.8178 108.904 27.101 108.673 27.2841C108.623 27.4211 108.542 27.5489 108.432 27.657L97.6815 38.2187C97.5374 38.3602 97.3626 38.4481 97.1803 38.4829C97.0018 38.6486 96.7627 38.7499 96.5 38.7499H1.31314C1.00483 38.7499 0.729115 38.6104 0.545677 38.391C0.221763 38.2256 0 37.8887 0 37.5V24.5V11.5C0 11.3089 0.0536036 11.1303 0.146595 10.9784Z" />
+                        </svg> <span class="btn-copy">ready</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                        fill="none">
+                        <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                </button>
+            </div>
+        </section>
+        <section id="brief" class="screen">
+            <div id="brief-content">
+                <div id="brief-content-header">
+                    <div id="brief-content-header-headline">
+                        <div class="brief-content-header-headline-icons"><svg class="menu-about-intro-scroll-icon"
+                                viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 8H0L2.99493 0H7.27923L4.28429 8ZM10.6396 8H6.35534L9.36043 0H13.6447L10.6396 8ZM12.7208 8H17.0051L20 0H15.7158L12.7208 8Z" />
+                                </svg></div>
+                        <p id="brief-content-header-headline-copy">Briefing</p>
+                        <div class="brief-content-header-headline-icons"><svg viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 0L0 0L2.99493 8L7.27923 8L4.28429 0ZM10.6396 0L6.35534 0L9.36043 8L13.6447 8L10.6396 0ZM12.7208 0L17.0051 0L20 8L15.7158 8L12.7208 0Z" />
+                                </svg></div>
+                    </div>
+                    <p id="brief-content-header-subline"><span
+                            id="brief-content-header-subline-level-title"></span><br><span
+                            id="brief-content-header-subline-level-descr"></span></p>
+                </div>
+                <div id="brief-content-inner">
+                    <div id="brief-content-inner-portraits">
+                        <div id="brief-portraits-item-operator" class="brief-portraits-item">
+                            <div class="brief-portraits-item-name"><svg viewBox="0 0 20 20" fill="none">
+                                    <path clip-rule="evenodd"
+                                        d="m16.06 0-5.91 5.91v2.01l.99.99h2.01L19.06 3V.99L18.08 0h-2.02ZM5.91 10.16 0 16.07v2.01l.99.99H3l5.91-5.91v-2.01l-.99-.99H5.91Zm4.24 3 5.91 5.91h2.02l.98-.99v-2.01l-5.91-5.91h-2.01l-.99.99v2.01ZM5.91 8.91 0 3V.99L.99 0H3l5.91 5.91v2.01l-.99.99H5.91Z" />
+                                    </svg>
+                                <p>Operator</p><svg viewBox="0 0 20 20" fill="none">
+                                    <path clip-rule="evenodd"
+                                        d="m16.06 0-5.91 5.91v2.01l.99.99h2.01L19.06 3V.99L18.08 0h-2.02ZM5.91 10.16 0 16.07v2.01l.99.99H3l5.91-5.91v-2.01l-.99-.99H5.91Zm4.24 3 5.91 5.91h2.02l.98-.99v-2.01l-5.91-5.91h-2.01l-.99.99v2.01ZM5.91 8.91 0 3V.99L.99 0H3l5.91 5.91v2.01l-.99.99H5.91Z" />
+                                    </svg>
+                            </div><img id="brief-portraits-item-img-a" class="brief-portraits-item-img" src="index.html"
+                                alt="portrait operator">
+                            <div id="brief-portraits-item-audio-operator" class="brief-portraits-item-audio">
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                            </div>
+                            <div class="brief-portraits-item-icons"><svg viewBox="0 0 9 9" fill="none">
+                                    <path
+                                        d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                    </svg> <svg viewBox="0 0 9 9" fill="none">
+                                    <path
+                                        d="M4.43 8.87H1.77C.79 8.87 0 8.08 0 7.1V1.77C0 .79.79 0 1.77 0h2.66l4.43 4.43" />
+                                    </svg></div>
+                        </div>
+                        <div id="brief-portraits-item-fury" class="brief-portraits-item">
+                            <div class="brief-portraits-item-name"><svg viewBox="0 0 20 20" fill="none">
+                                    <path
+                                        d="M9.661 0v6.968A2.691 2.691 0 0 1 6.968 9.66H0v.678h6.968a2.691 2.691 0 0 1 2.693 2.693V20h.678v-6.968a2.691 2.691 0 0 1 2.693-2.693H20V9.66h-6.968a2.691 2.691 0 0 1-2.693-2.693V0H9.66Z" />
+                                    </svg>
+                                <p>Fury</p><svg viewBox="0 0 20 20" fill="none">
+                                    <path
+                                        d="M9.661 0v6.968A2.691 2.691 0 0 1 6.968 9.66H0v.678h6.968a2.691 2.691 0 0 1 2.693 2.693V20h.678v-6.968a2.691 2.691 0 0 1 2.693-2.693H20V9.66h-6.968a2.691 2.691 0 0 1-2.693-2.693V0H9.66Z" />
+                                    </svg>
+                            </div><img id="brief-portraits-item-img-b" class="brief-portraits-item-img" src="index.html"
+                                alt="portrait fury">
+                            <div id="brief-portraits-item-audio-fury" class="brief-portraits-item-audio">
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                                <div class="brief-portraits-item-audio-bar"></div>
+                            </div>
+                            <div class="brief-portraits-item-icons"><svg viewBox="0 0 9 9" fill="none">
+                                    <path
+                                        d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" />
+                                    </svg> <svg viewBox="0 0 9 9" fill="none">
+                                    <path
+                                        d="M4.43 8.87H1.77C.79 8.87 0 8.08 0 7.1V1.77C0 .79.79 0 1.77 0h2.66l4.43 4.43" />
+                                    </svg></div>
+                        </div>
+                    </div>
+                    <div id="brief-content-inner-textWrapper">
+                        <div id="brief-content-inner-icons"><svg class="brief-content-inner-icon" viewBox="0 0 20 20"
+                                fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                                class="brief-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                                </svg> <svg class="brief-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                                </svg> <svg class="brief-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                                </svg></div>
+                        <div id="brief-content-inner-info">
+                            <div id="brief-content-inner-info-bg" class="bg-shape-octa">
+                                <div class="bg-shape-octa-corners-top"></div>
+                                <div class="bg-shape-octa-corners-bottom"></div>
+                            </div>
+                            <div class="brief-section">
+                                <h2 class="brief-section-headline">一 Protocol:</h2>
+                                <p id="brief-section-copy-protocol" class="brief-section-copy copy"></p>
+                                <p class="brief-section-tw copy"><span class="brief-section-tw-copy"></span> <span
+                                        class="brief-section-tw-cursor"></span></p>
+                            </div>
+                            <div class="brief-section">
+                                <h2 class="brief-section-headline">二 Objectives:</h2>
+                                <p id="brief-section-copy-objectives" class="brief-section-copy copy"></p>
+                                <p class="brief-section-tw copy"><span class="brief-section-tw-copy"></span> <span
+                                        class="brief-section-tw-cursor"></span></p>
+                            </div>
+                            <div class="brief-section">
+                                <h2 class="brief-section-headline">三 Instructions:</h2>
+                                <p id="brief-section-copy-instructions" class="brief-section-copy copy"></p>
+                                <p class="brief-section-tw copy"><span class="brief-section-tw-copy"></span> <span
+                                        class="brief-section-tw-cursor"></span></p>
+                            </div>
+                        </div>
+                        <div id="brief-progress-wrapper">
+                            <div id="brief-progress-timeline">
+                                <div id="brief-progress-timeline-inner"><svg id="brief-progress-timeline-inner-icon"
+                                        viewBox="0 0 9 9" fill="none">
+                                        <g>
+                                            <path
+                                                d="M0.13 4.42999V1.76996C0.13 0.789958 0.92002 0 1.90002 0L7.23004 0C8.21004 0 9 0.789958 9 1.76996V4.42999L4.57001 8.85999" />
+                                        </g>
+                                        <defs>
+                                            <clipPath>
+                                                <rect width="9" height="9" fill="white"
+                                                    transform="matrix(0 1 -1 0 9 0)" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg></div>
+                            </div>
+                            <p id="brief-progress-timeline-timer"><span
+                                    id="brief-progress-timeline-timer-time">00.00</span> <span
+                                    id="brief-progress-timeline-timer-seperator">|</span> <span
+                                    id="brief-progress-timeline-timer-duration">00.00</span></p>
+                        </div>
+                    </div>
+                </div><button id="brief-launch-btn" class="btn" aria-label="brief launch">
+                    <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 110 39" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M11.7744 2L6.80264 6.9718L2 11.8927V24.5V36.7499H96.3231L107.053 26.2092V2H11.7744ZM0.146595 10.9784C0.188876 10.9037 0.241233 10.8333 0.303662 10.7693L5.41422 5.53293L5.42272 5.52422L5.42277 5.52428L10.6037 0.343386C10.7549 0.192184 10.9411 0.100786 11.1347 0.068818C11.2479 0.024394 11.3711 0 11.5 0H107.5C107.517 0 107.533 0.000410072 107.55 0.0012207H109.053V26.5C109.053 26.8178 108.904 27.101 108.673 27.2841C108.623 27.4211 108.542 27.5489 108.432 27.657L97.6815 38.2187C97.5374 38.3602 97.3626 38.4481 97.1803 38.4829C97.0018 38.6486 96.7627 38.7499 96.5 38.7499H1.31314C1.00483 38.7499 0.729115 38.6104 0.545677 38.391C0.221763 38.2256 0 37.8887 0 37.5V24.5V11.5C0 11.3089 0.0536036 11.1303 0.146595 10.9784Z" />
+                        </svg> <span class="btn-copy">launch</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                        fill="none">
+                        <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                </button>
+            </div>
+        </section>
+        <section id="hud" class="screen">
+            <div id="hud-header">
+                <div id="hud-health" class="hud-item-header">
+                    <p id="hud-health-label" class="hud-item-label">hp</p>
+                    <div id="hud-health-bar" class="hud-item-bar">
+                        <div id="hud-health-bar-inner"></div>
+                        <p id="hud-health-bar-copy" class="hud-item-copy"><span id="hud-health-bar-copy-title">体力</span>
+                            <span id="hud-health-bar-copy-value"></span></p>
+                    </div>
+                </div>
+                <div id="hud-shield" class="hud-item-header">
+                    <p id="hud-shield-label" class="hud-item-label">shield</p>
+                    <div id="hud-shield-bar" class="hud-item-bar">
+                        <div id="hud-shield-bar-inner"></div>
+                        <p id="hud-shield-bar-copy" class="hud-item-copy"><span
+                                id="hud-shield-bar-copy-title">シールド</span> <span id="hud-shield-bar-copy-value"></span>
+                        </p>
+                    </div>
+                </div>
+                <div id="hud-score" class="hud-item-header">
+                    <p id="hud-score-level-title" class="hud-score-copy"></p>
+                    <p id="hud-score-value">0</p>
+                    <p id="hud-score-level-descr" class="hud-score-copy"></p>
+                </div>
+                <div id="hud-boss" class="hud-item-header">
+                    <div id="hud-boss-health-bar">
+                        <div id="hud-boss-health-bar-progress"></div>
+                        <div id="hud-boss-health-bar-progress-border"></div>
+                        <p id="hud-boss-health-bar-copy">竜星 Ryūsei</p>
+                    </div>
+                </div>
+                <div id="hud-life" class="hud-item-header">
+                    <p id="hud-life-label" class="hud-item-label">lp</p>
+                    <div id="hud-life-bars">
+                        <div class="hud-life-bar">
+                            <div class="hud-life-bar-inner"></div>
+                            <p class="hud-item-copy">ラ</p>
+                        </div>
+                        <div class="hud-life-bar">
+                            <div class="hud-life-bar-inner"></div>
+                            <p class="hud-item-copy">イ</p>
+                        </div>
+                        <div class="hud-life-bar">
+                            <div class="hud-life-bar-inner"></div>
+                            <p class="hud-item-copy">フ</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="hud-wave" class="hud-item-header">
+                    <p id="hud-wave-label" class="hud-item-label">wave</p>
+                    <div id="hud-wave-bar" class="hud-item-bar">
+                        <div id="hud-wave-bar-inner"></div>
+                        <p id="hud-wave-bar-inner-copy" class="hud-item-copy"><span
+                                id="hud-wave-bar-inner-copy-title">ウェーブ</span> <span
+                                id="hud-wave-bar-inner-copy-countCurrent"></span> <span
+                                id="hud-wave-bar-inner-copy-countSeperator">/</span> <span
+                                id="hud-wave-bar-inner-copy-countTotal"></span></p>
+                    </div>
+                </div>
+            </div>
+            <div id="hud-footer">
+                <div id="hud-joystick" class="hud-item-footer">
+                    <div id="hud-joystick-move"><img id="hud-joystick-move-img" class="hud-joystick-img"
+                            src="index.html" alt="joystick move">
+                        <div id="hud-joystick-move-handle"></div>
+                        <div id="hud-joystick-move-circle-outer"></div>
+                    </div>
+                    <div id="hud-joystick-fire"><img id="hud-joystick-fire-img" class="hud-joystick-img"
+                            src="index.html" alt="joystick fire">
+                        <div id="hud-joystick-fire-handle"></div>
+                        <div id="hud-joystick-fire-circle-outer"></div>
+                    </div>
+                </div>
+                <div id="hud-coord" class="hud-item-footer">
+                    <p id="hud-coord-title" class="hud-item-label">座標</p>
+                    <p id="hud-coord-value" class="hud-item-copy"><span id="hud-coord-value-x"></span> <span
+                            id="hud-coord-value-seperator">|</span> <span id="hud-coord-value-y"></span></p>
+                </div>
+                <div id="hud-nightrideFM">
+                    <div id="hud-nightrideFM-content">
+                        <p id="hud-nightrideFM-content-marquee-a" class="hud-nightrideFM-content-marquee"></p>
+                        <p id="hud-nightrideFM-content-marquee-b" class="hud-nightrideFM-content-marquee"></p>
+                    </div>
+                </div>
+                <div id="hud-ingameMenuBtn" class="hud-item-footer">
+                    <div id="hud-ingameMenuBtn-content">
+                        <div id="hud-ingameMenuBtn-circle"></div><svg id="hud-ingameMenuBtn-icon" viewBox="0 0 71 86"
+                            fill="none">
+                            <g>
+                                <mask id="mask" x="0" y="0">
+                                    <path
+                                        d="m70.965 67.365-5.746-8.593.357-1.95-5.506-8.189a2.391 2.391 0 0 0-2.419-1.016l-1.346.247-.944-.649a2.61 2.61 0 0 0-1.915-.42c-.912.157-2.245.388-3.258.577a2.962 2.962 0 0 1-2.553-.742l-1.797-1.67a2.672 2.672 0 0 1 0-3.917l1.797-1.67a2.957 2.957 0 0 1 2.555-.743c1.013.19 2.347.42 3.259.578a2.6 2.6 0 0 0 1.912-.42l.944-.65 1.346.248a2.391 2.391 0 0 0 2.419-1.017l5.509-8.188-.357-1.95 5.746-8.593.032-.024-.021.005.01-.018-.032.024-10.095 2.293-1.699-1.03-9.631 2.217a2.385 2.385 0 0 0-1.814 1.891l-.248 1.344-.944.649a2.588 2.588 0 0 0-1.074 1.633c-.179.907-.438 2.232-.622 3.246a2.946 2.946 0 0 1-1.605 2.115c-1.632.798-3.568-.219-3.834-2.012a2.933 2.933 0 0 1 .834-2.516c.73-.726 1.677-1.69 2.325-2.352a2.584 2.584 0 0 0 .739-1.812v-1.144l.968-.965a2.383 2.383 0 0 0 .533-2.565l-3.634-9.17-1.813-.811L35.505.04V0l-.008.019L35.49 0v.04l-3.831 9.596-1.814.811-3.634 9.17a2.384 2.384 0 0 0 .533 2.565l.968.965v1.144c0 .679.264 1.328.739 1.812.648.66 1.594 1.625 2.325 2.352.664.66.973 1.593.835 2.516-.267 1.793-2.206 2.81-3.835 2.012a2.947 2.947 0 0 1-1.605-2.115c-.187-1.011-.443-2.339-.622-3.246a2.588 2.588 0 0 0-1.074-1.633l-.944-.65-.248-1.343a2.388 2.388 0 0 0-1.814-1.891l-9.631-2.216-1.699 1.03L.043 18.624.01 18.6l.01.018L0 18.614l.032.024 5.746 8.593-.357 1.95 5.51 8.188c.53.79 1.482 1.19 2.418 1.017l1.346-.248.944.65a2.603 2.603 0 0 0 1.912.42 263.66 263.66 0 0 0 3.259-.578c.923-.17 1.87.104 2.555.743l1.797 1.67a2.672 2.672 0 0 1 0 3.916l-1.797 1.671a2.962 2.962 0 0 1-2.552.742c-1.014-.189-2.347-.42-3.259-.577a2.61 2.61 0 0 0-1.915.42l-.944.65-1.346-.248a2.391 2.391 0 0 0-2.419 1.016l-5.506 8.189.357 1.95-5.746 8.593-.032.023.021-.005-.01.019.031-.024 10.096-2.293 1.699 1.03 9.631-2.217a2.385 2.385 0 0 0 1.814-1.891l.247-1.344.944-.649c.56-.383.944-.971 1.075-1.636.179-.907.437-2.232.621-3.243a2.945 2.945 0 0 1 1.606-2.115c1.632-.798 3.568.218 3.834 2.011a2.937 2.937 0 0 1-.837 2.52c-.73.726-1.677 1.689-2.323 2.349a2.582 2.582 0 0 0-.738 1.809v1.144l-.968.965a2.383 2.383 0 0 0-.534 2.565l3.635 9.17 1.813.811 3.832 9.596V86l.008-.019.008.019v-.04l3.832-9.596 1.813-.811 3.635-9.17a2.384 2.384 0 0 0-.534-2.565l-.968-.965v-1.144c0-.676-.264-1.325-.738-1.81-.646-.66-1.595-1.622-2.323-2.348a2.945 2.945 0 0 1-.837-2.52c.267-1.793 2.205-2.809 3.834-2.01a2.947 2.947 0 0 1 1.606 2.114c.186 1.01.442 2.338.621 3.243a2.6 2.6 0 0 0 1.075 1.636l.944.65.247 1.343a2.389 2.389 0 0 0 1.814 1.891l9.631 2.216 1.7-1.03 10.095 2.294.032.024-.011-.019.021.005-.032-.023Z"
+                                        fill="#fff" />
+                                </mask>
+                                <g mask="url(#mask)">
+                                    <path
+                                        d="m70.965 67.365-5.746-8.593.357-1.95-5.506-8.189a2.391 2.391 0 0 0-2.419-1.016l-1.346.247-.944-.649a2.61 2.61 0 0 0-1.915-.42c-.912.157-2.245.388-3.258.577a2.962 2.962 0 0 1-2.553-.742l-1.797-1.67a2.672 2.672 0 0 1 0-3.917l1.797-1.67a2.957 2.957 0 0 1 2.555-.743c1.013.19 2.347.42 3.259.578a2.6 2.6 0 0 0 1.912-.42l.944-.65 1.346.248a2.391 2.391 0 0 0 2.419-1.017l5.509-8.188-.357-1.95 5.746-8.593.032-.024-.021.005.01-.018-.032.024-10.095 2.293-1.699-1.03-9.631 2.217a2.385 2.385 0 0 0-1.814 1.891l-.248 1.344-.944.649a2.588 2.588 0 0 0-1.074 1.633c-.179.907-.438 2.232-.622 3.246a2.946 2.946 0 0 1-1.605 2.115c-1.632.798-3.568-.219-3.834-2.012a2.933 2.933 0 0 1 .834-2.516c.73-.726 1.677-1.69 2.325-2.352a2.584 2.584 0 0 0 .739-1.812v-1.144l.968-.965a2.383 2.383 0 0 0 .533-2.565l-3.634-9.17-1.813-.811L35.505.04V0l-.008.019L35.49 0v.04l-3.831 9.596-1.814.811-3.634 9.17a2.384 2.384 0 0 0 .533 2.565l.968.965v1.144c0 .679.264 1.328.739 1.812.648.66 1.594 1.625 2.325 2.352.664.66.973 1.593.835 2.516-.267 1.793-2.206 2.81-3.835 2.012a2.947 2.947 0 0 1-1.605-2.115c-.187-1.011-.443-2.339-.622-3.246a2.588 2.588 0 0 0-1.074-1.633l-.944-.65-.248-1.343a2.388 2.388 0 0 0-1.814-1.891l-9.631-2.216-1.699 1.03L.043 18.624.01 18.6l.01.018L0 18.614l.032.024 5.746 8.593-.357 1.95 5.51 8.188c.53.79 1.482 1.19 2.418 1.017l1.346-.248.944.65a2.603 2.603 0 0 0 1.912.42 263.66 263.66 0 0 0 3.259-.578c.923-.17 1.87.104 2.555.743l1.797 1.67a2.672 2.672 0 0 1 0 3.916l-1.797 1.671a2.962 2.962 0 0 1-2.552.742c-1.014-.189-2.347-.42-3.259-.577a2.61 2.61 0 0 0-1.915.42l-.944.65-1.346-.248a2.391 2.391 0 0 0-2.419 1.016l-5.506 8.189.357 1.95-5.746 8.593-.032.023.021-.005-.01.019.031-.024 10.096-2.293 1.699 1.03 9.631-2.217a2.385 2.385 0 0 0 1.814-1.891l.247-1.344.944-.649c.56-.383.944-.971 1.075-1.636.179-.907.437-2.232.621-3.243a2.945 2.945 0 0 1 1.606-2.115c1.632-.798 3.568.218 3.834 2.011a2.937 2.937 0 0 1-.837 2.52c-.73.726-1.677 1.689-2.323 2.349a2.582 2.582 0 0 0-.738 1.809v1.144l-.968.965a2.383 2.383 0 0 0-.534 2.565l3.635 9.17 1.813.811 3.832 9.596V86l.008-.019.008.019v-.04l3.832-9.596 1.813-.811 3.635-9.17a2.384 2.384 0 0 0-.534-2.565l-.968-.965v-1.144c0-.676-.264-1.325-.738-1.81-.646-.66-1.595-1.622-2.323-2.348a2.945 2.945 0 0 1-.837-2.52c.267-1.793 2.205-2.809 3.834-2.01a2.947 2.947 0 0 1 1.606 2.114c.186 1.01.442 2.338.621 3.243a2.6 2.6 0 0 0 1.075 1.636l.944.65.247 1.343a2.389 2.389 0 0 0 1.814 1.891l9.631 2.216 1.7-1.03 10.095 2.294.032.024-.011-.019.021.005-.032-.023Z"
+                                        stroke-width="4" />
+                                </g>
+                            </g>
+                            <defs>
+                                <clipPath>
+                                    <path fill="#fff" d="M0 0h71v86H0z" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div id="hud-time" class="hud-item-footer">
+                    <p id="hud-time-value" class="hud-item-copy"><span id="hud-time-value-minutes">00</span> <span
+                            class="hud-time-value-seperator">:</span> <span id="hud-time-value-seconds">00</span> <span
+                            class="hud-time-value-seperator">:</span> <span id="hud-time-value-milliseconds">00</span>
+                    </p>
+                    <p id="hud-time-title" class="hud-item-label">タイム</p>
+                </div>
+            </div>
+        </section>
+        <section id="letterbox" class="screen">
+            <div id="letterbox-top"></div>
+            <div id="letterbox-bottom"></div>
+        </section>
+        <section id="ingameMenu" class="screen">
+            <div id="ingameMenu-content">
+                <div id="ingameMenu-content-header">
+                    <div id="ingameMenu-content-header-headline">
+                        <div class="ingameMenu-content-header-headline-icons"><svg class="menu-about-intro-scroll-icon"
+                                viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 8H0L2.99493 0H7.27923L4.28429 8ZM10.6396 8H6.35534L9.36043 0H13.6447L10.6396 8ZM12.7208 8H17.0051L20 0H15.7158L12.7208 8Z" />
+                                </svg></div>
+                        <p id="ingameMenu-content-header-headline-copy">Menu</p>
+                        <div class="ingameMenu-content-header-headline-icons"><svg viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 0L0 0L2.99493 8L7.27923 8L4.28429 0ZM10.6396 0L6.35534 0L9.36043 8L13.6447 8L10.6396 0ZM12.7208 0L17.0051 0L20 8L15.7158 8L12.7208 0Z" />
+                                </svg></div>
+                    </div>
+                    <p id="ingameMenu-content-header-subline"><span
+                            id="ingameMenu-content-header-subline-level-title"></span><br><span
+                            id="ingameMenu-content-header-subline-level-descr"></span></p>
+                </div>
+                <div id="ingameMenu-content-inner">
+                    <div id="ingameMenu-content-inner-icons"><svg class="ingameMenu-content-inner-icon"
+                            viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                            class="ingameMenu-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                            </svg> <svg class="ingameMenu-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                            </svg> <svg class="ingameMenu-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                            </svg></div>
+                    <div id="ingameMenu-info">
+                        <div id="ingameMenu-info-bg" class="bg-shape-octa">
+                            <div class="bg-shape-octa-corners-top"></div>
+                            <div class="bg-shape-octa-corners-bottom"></div>
+                        </div>
+                        <div class="ingameMenu-info-section">
+                            <div class="ingameMenu-info-section">
+                                <h2 class="ingameMenu-info-section-headline">Sound:</h2>
+                                <div class="ingameMenu-info-section-item">
+                                    <p class="ingameMenu-info-mute-copy copy">SFX</p>
+                                    <div id="ingameMenu-info-section-item-buttons"><button
+                                            class="ingameMenu-info-mute-sfx-btn btn-check" state="off">
+                                            <div class="btn-check-bg off"></div><svg class="btn-border"
+                                                viewBox="0 0 40 40" fill="none">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M11.314.007a.811.811 0 0 1 .043-.001h27.747l.05.001.046-.001a.8.8 0 0 1 .8.8V39.2a.8.8 0 0 1-.8.8H.822a.8.8 0 0 1-.8-.8V11.173a.81.81 0 0 1 .22-.765L10.664.227a.789.789 0 0 1 .65-.22ZM1.622 11.298v27.103H38.4V1.606H11.542l-9.92 9.692Z" />
+                                                </svg> <span class="btn-check-copy">off</span>
+                                        </button> <button class="ingameMenu-info-mute-sfx-btn btn-check is-active"
+                                            state="on">
+                                            <div class="btn-check-bg on"></div><svg class="btn-border"
+                                                viewBox="0 0 40 40" fill="none">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M28.686 39.994a.789.789 0 0 1-.043.001H.896l-.05-.001A.8.8 0 0 1 0 39.195V.8A.8.8 0 0 1 .8 0H39.179a.8.8 0 0 1 .8.8v28.028a.81.81 0 0 1-.222.765l-10.42 10.181a.789.789 0 0 1-.65.22Zm9.693-11.291V1.6H1.6v36.795h26.859l9.92-9.692Z" />
+                                                </svg> <span class="btn-check-copy">on</span>
+                                        </button></div>
+                                </div>
+                                <div class="ingameMenu-info-section-item">
+                                    <p class="ingameMenu-info-mute-copy copy">Music</p>
+                                    <div id="ingameMenu-info-section-item-buttons"><button
+                                            class="ingameMenu-info-mute-music-btn btn-check" state="off">
+                                            <div class="btn-check-bg off"></div><svg class="btn-border"
+                                                viewBox="0 0 40 40" fill="none">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M11.314.007a.811.811 0 0 1 .043-.001h27.747l.05.001.046-.001a.8.8 0 0 1 .8.8V39.2a.8.8 0 0 1-.8.8H.822a.8.8 0 0 1-.8-.8V11.173a.81.81 0 0 1 .22-.765L10.664.227a.789.789 0 0 1 .65-.22ZM1.622 11.298v27.103H38.4V1.606H11.542l-9.92 9.692Z" />
+                                                </svg> <span class="btn-check-copy">off</span>
+                                        </button> <button class="ingameMenu-info-mute-music-btn btn-check is-active"
+                                            state="on">
+                                            <div class="btn-check-bg on"></div><svg class="btn-border"
+                                                viewBox="0 0 40 40" fill="none">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M28.686 39.994a.789.789 0 0 1-.043.001H.896l-.05-.001A.8.8 0 0 1 0 39.195V.8A.8.8 0 0 1 .8 0H39.179a.8.8 0 0 1 .8.8v28.028a.81.81 0 0 1-.222.765l-10.42 10.181a.789.789 0 0 1-.65.22Zm9.693-11.291V1.6H1.6v36.795h26.859l9.92-9.692Z" />
+                                                </svg> <span class="btn-check-copy">on</span>
+                                        </button></div>
+                                </div>
+                            </div>
+                            <div class="ingameMenu-info-section">
+                                <h2 class="ingameMenu-info-section-headline">Station:</h2>
+                                <div class="ingameMenu-info-section-item">
+                                    <p class="ingameMenu-info-station-copy copy">Nightride FM</p>
+                                    <div class="ingameMenu-info-station-equalizer is-active">
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                    </div><button class="btn-select is-active" station="nightride">
+                                        <div class="btn-select-bg"></div><svg class="btn-border" viewBox="0 0 90 40"
+                                            fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M1 40a1 1 0 0 1-1-1L.003 1.087l.001-.043V1a1 1 0 0 1 1-1h87c.181 0 .352.049.5.134a1 1 0 0 1 1.5.866v25.419a.99.99 0 0 1-.304.799l-5.562 5.52-6.92 6.962c-.26.26-.627.35-.96.266A1.001 1.001 0 0 1 76 40H1Zm87.004-13.916V2h-86L2 38h74c.028 0 .056.001.084.004l6.629-6.67.005-.004 5.285-5.246Z" />
+                                            </svg> <span class="btn-select-copy">select</span>
+                                    </button>
+                                </div>
+                                <div class="ingameMenu-info-section-item">
+                                    <p class="ingameMenu-info-station-copy copy">Darksynth FM</p>
+                                    <div class="ingameMenu-info-station-equalizer">
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                    </div><button class="btn-select" station="darksynth">
+                                        <div class="btn-select-bg"></div><svg class="btn-border" viewBox="0 0 90 40"
+                                            fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M1 40a1 1 0 0 1-1-1L.003 1.087l.001-.043V1a1 1 0 0 1 1-1h87c.181 0 .352.049.5.134a1 1 0 0 1 1.5.866v25.419a.99.99 0 0 1-.304.799l-5.562 5.52-6.92 6.962c-.26.26-.627.35-.96.266A1.001 1.001 0 0 1 76 40H1Zm87.004-13.916V2h-86L2 38h74c.028 0 .056.001.084.004l6.629-6.67.005-.004 5.285-5.246Z" />
+                                            </svg> <span class="btn-select-copy">select</span>
+                                    </button>
+                                </div>
+                                <div class="ingameMenu-info-section-item">
+                                    <p class="ingameMenu-info-station-copy copy">Horrorsynth FM</p>
+                                    <div class="ingameMenu-info-station-equalizer">
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                    </div><button class="btn-select" station="horrorsynth">
+                                        <div class="btn-select-bg"></div><svg class="btn-border" viewBox="0 0 90 40"
+                                            fill="none">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M1 40a1 1 0 0 1-1-1L.003 1.087l.001-.043V1a1 1 0 0 1 1-1h87c.181 0 .352.049.5.134a1 1 0 0 1 1.5.866v25.419a.99.99 0 0 1-.304.799l-5.562 5.52-6.92 6.962c-.26.26-.627.35-.96.266A1.001 1.001 0 0 1 76 40H1Zm87.004-13.916V2h-86L2 38h74c.028 0 .056.001.084.004l6.629-6.67.005-.004 5.285-5.246Z" />
+                                            </svg> <span class="btn-select-copy">select</span>
+                                    </button>
+                                </div>
+                                <div id="ingameMenu-info-section-nightride" class="ingameMenu-info-section">
+                                    <div id="ingameMenu-info-nightride-marquee">
+                                        <p id="ingameMenu-info-nightride-marquee-a"
+                                            class="ingameMenu-info-nightrideFM-content-marquee copy"></p>
+                                        <p id="ingameMenu-info-nightride-marquee-b"
+                                            class="ingameMenu-info-nightrideFM-content-marquee copy"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="ingameMenu-buttons"><button id="ingameMenu-quit-btn" class="ingameMenu-menu-btn btn"
+                        aria-label="ingameMenu quit">
+                        <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 80 39" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12.1249 2L7.17088 6.95401L2 12.3719V24.5105V36.7664H67.8189L72.7663 31.5305L72.776 31.5202L72.7859 31.5102L77.7409 26.554V2H12.1249ZM0.308054 11.2508L5.77073 5.52714L5.7788 5.51869L5.78705 5.51043L10.9679 0.329543C11.0876 0.209852 11.2293 0.127636 11.3792 0.0827091C11.5014 0.0295047 11.6362 0 11.778 0H78.5C78.5135 0 78.5269 0.000266143 78.5402 0.000793457H79.7409V26.9727C79.7409 27.2851 79.5977 27.564 79.3734 27.7473C79.363 27.7588 79.3523 27.7699 79.3413 27.781L74.1717 32.9519L69.2076 38.2056C69.1358 38.2815 69.0552 38.3435 68.9691 38.3914C68.7859 38.62 68.5042 38.7664 68.1884 38.7664H1.19833C0.823289 38.7664 0.496466 38.56 0.325323 38.2545C0.125395 38.0716 0 37.8086 0 37.5164V24.5105V11.9728C0 11.689 0.118201 11.4328 0.308054 11.2508Z" />
+                            </svg> <span class="btn-copy">quit</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                    </button> <button id="ingameMenu-resume-btn" class="ingameMenu-menu-btn btn"
+                        aria-label="ingameMenu resume">
+                        <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 110 39" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M11.7744 2L6.80264 6.9718L2 11.8927V24.5V36.7499H96.3231L107.053 26.2092V2H11.7744ZM0.146595 10.9784C0.188876 10.9037 0.241233 10.8333 0.303662 10.7693L5.41422 5.53293L5.42272 5.52422L5.42277 5.52428L10.6037 0.343386C10.7549 0.192184 10.9411 0.100786 11.1347 0.068818C11.2479 0.024394 11.3711 0 11.5 0H107.5C107.517 0 107.533 0.000410072 107.55 0.0012207H109.053V26.5C109.053 26.8178 108.904 27.101 108.673 27.2841C108.623 27.4211 108.542 27.5489 108.432 27.657L97.6815 38.2187C97.5374 38.3602 97.3626 38.4481 97.1803 38.4829C97.0018 38.6486 96.7627 38.7499 96.5 38.7499H1.31314C1.00483 38.7499 0.729115 38.6104 0.545677 38.391C0.221763 38.2256 0 37.8887 0 37.5V24.5V11.5C0 11.3089 0.0536036 11.1303 0.146595 10.9784Z" />
+                            </svg> <span class="btn-copy">resume</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                    </button></div>
+            </div>
+        </section>
+        <section id="wave" class="screen">
+            <div id="wave-content">
+                <div id="wave-content-start">
+                    <div id="wave-content-headline">
+                        <p id="wave-content-headline-copy" class="wave-headline-copy">Get ready</p>
+                    </div>
+                    <div id="wave-content-seperator"><svg class="wave-content-seperator-icon" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                        <svg class="wave-content-seperator-icon" viewBox="0 0 9 9" fill="none">
+                            <path d="M4.43 8.87H1.77C.79 8.87 0 8.08 0 7.1V1.77C0 .79.79 0 1.77 0h2.66l4.43 4.43" />
+                            </svg>
+                        <div id="wave-content-seperator-progress"></div>
+                    </div>
+                    <div id="wave-content-subline">
+                        <p id="wave-content-subline-copy"></p>
+                    </div>
+                </div>
+                <p id="wave-content-wave-cleared-copy" class="wave-headline-copy">Wave<br>cleared</p>
+                <p id="wave-content-wave-next-copy" class="wave-headline-copy">Wave<br>incoming</p>
+                <p id="wave-content-stage-cleared-copy" class="wave-headline-copy">Stage<br>cleared</p>
+            </div>
+        </section>
+        <section id="stats" class="screen">
+            <div id="stats-content">
+                <div id="stats-content-header">
+                    <div id="stats-content-header-headline">
+                        <div class="stats-content-header-headline-icons"><svg class="menu-about-intro-scroll-icon"
+                                viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 8H0L2.99493 0H7.27923L4.28429 8ZM10.6396 8H6.35534L9.36043 0H13.6447L10.6396 8ZM12.7208 8H17.0051L20 0H15.7158L12.7208 8Z" />
+                                </svg></div>
+                        <p id="stats-content-header-headline-copy">Statistics</p>
+                        <div class="stats-content-header-headline-icons"><svg viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 0L0 0L2.99493 8L7.27923 8L4.28429 0ZM10.6396 0L6.35534 0L9.36043 8L13.6447 8L10.6396 0ZM12.7208 0L17.0051 0L20 8L15.7158 8L12.7208 0Z" />
+                                </svg></div>
+                    </div>
+                    <p id="stats-content-header-subline"><span
+                            id="stats-content-header-subline-level-title"></span><br><span
+                            id="stats-content-header-subline-level-descr"></span></p>
+                </div>
+                <ul id="stats-content-list">
+                    <div id="stats-content-list-bg" class="bg-shape-octa">
+                        <div class="bg-shape-octa-corners-top"></div>
+                        <div class="bg-shape-octa-corners-bottom"></div>
+                    </div>
+                    <li id="stats-content-list-icons"><svg class="stats-content-list-icon" viewBox="0 0 20 20"
+                            fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                            class="stats-content-list-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                            </svg> <svg class="stats-content-list-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                            </svg> <svg class="stats-content-list-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                            </svg></li>
+                    <li class="stats-content-list-item">
+                        <p class="stats-content-list-item-copy copy">Mission Score:</p>
+                        <div class="stats-value-wrapper">
+                            <p id="stats-score-value" class="stats-content-list-item-value copy"></p>
+                        </div>
+                    </li>
+                    <li class="stats-content-list-item">
+                        <p class="stats-content-list-item-copy copy">Mission Duration:</p>
+                        <div class="stats-value-wrapper">
+                            <p id="stats-elapsed-time-value" class="stats-content-list-item-value copy"></p>
+                        </div>
+                    </li>
+                    <li class="stats-content-list-item">
+                        <p class="stats-content-list-item-copy copy">Shots Fired:</p>
+                        <div class="stats-value-wrapper">
+                            <p id="stats-shots-fired-value" class="stats-content-list-item-value copy"></p>
+                        </div>
+                    </li>
+                    <li class="stats-content-list-item">
+                        <p class="stats-content-list-item-copy copy">Enemies Struck:</p>
+                        <div class="stats-value-wrapper">
+                            <p id="stats-enemies-struck-value" class="stats-content-list-item-value copy"></p>
+                        </div>
+                    </li>
+                    <li class="stats-content-list-item">
+                        <p class="stats-content-list-item-copy copy">Enemies Defeated:</p>
+                        <div class="stats-value-wrapper">
+                            <p id="stats-enemies-defeated-value" class="stats-content-list-item-value copy"></p>
+                        </div>
+                    </li>
+                    <li class="stats-content-list-item">
+                        <p class="stats-content-list-item-copy copy">Accuracy:</p>
+                        <div class="stats-value-wrapper">
+                            <p id="stats-accuracy-value" class="stats-content-list-item-value copy"></p>
+                        </div>
+                    </li>
+                    <li class="stats-content-list-item">
+                        <p class="stats-content-list-item-copy copy">Efficiency:</p>
+                        <div class="stats-value-wrapper">
+                            <p id="stats-efficiency-value" class="stats-content-list-item-value copy"></p>
+                        </div>
+                    </li>
+                    <li class="stats-content-list-item">
+                        <p class="stats-content-list-item-copy copy">Total score:</p>
+                        <div class="stats-value-wrapper">
+                            <p id="stats-score-total-value" class="stats-content-list-item-value copy"></p>
+                        </div>
+                    </li>
+                </ul>
+                <div id="stats-buttons"><button id="stats-quit-btn" class="btn" aria-label="stats quit">
+                        <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 80 39" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12.1249 2L7.17088 6.95401L2 12.3719V24.5105V36.7664H67.8189L72.7663 31.5305L72.776 31.5202L72.7859 31.5102L77.7409 26.554V2H12.1249ZM0.308054 11.2508L5.77073 5.52714L5.7788 5.51869L5.78705 5.51043L10.9679 0.329543C11.0876 0.209852 11.2293 0.127636 11.3792 0.0827091C11.5014 0.0295047 11.6362 0 11.778 0H78.5C78.5135 0 78.5269 0.000266143 78.5402 0.000793457H79.7409V26.9727C79.7409 27.2851 79.5977 27.564 79.3734 27.7473C79.363 27.7588 79.3523 27.7699 79.3413 27.781L74.1717 32.9519L69.2076 38.2056C69.1358 38.2815 69.0552 38.3435 68.9691 38.3914C68.7859 38.62 68.5042 38.7664 68.1884 38.7664H1.19833C0.823289 38.7664 0.496466 38.56 0.325323 38.2545C0.125395 38.0716 0 37.8086 0 37.5164V24.5105V11.9728C0 11.689 0.118201 11.4328 0.308054 11.2508Z" />
+                            </svg> <span class="btn-copy">quit</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                    </button> <button id="stats-continue-btn" class="btn" aria-label="next">
+                        <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 120 39" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M11.7744 2.01343L6.79834 6.98953L6.78492 7.00295L6.77101 7.01584L2 11.4375V24.5134V36.7633H106.323L117.052 26.2227L117.053 2.01343H11.7744ZM0.0249066 10.8473C0.0580425 10.6241 0.163601 10.4108 0.339545 10.2478L5.43619 5.52428L10.6037 0.356814C10.7549 0.205615 10.9411 0.114218 11.1347 0.082248C11.2479 0.0378226 11.3711 0.0134277 11.5 0.0134277H118C118.017 0.0134277 118.033 0.0138277 118.049 0.0146184L119.053 0.0146222L119.052 26.5121C119.052 26.8295 118.905 27.1124 118.674 27.2956C118.623 27.4333 118.543 27.5619 118.432 27.6704L107.681 38.2322C107.627 38.2858 107.568 38.3317 107.506 38.37C107.323 38.6091 107.035 38.7633 106.711 38.7633H1.31314C1.00483 38.7633 0.729115 38.6238 0.545677 38.4045C0.221763 38.239 0 37.9021 0 37.5134V24.5134V11.0701C0 10.9935 0.0086071 10.9189 0.0249066 10.8473Z" />
+                            </svg> <span class="btn-copy">continue</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                    </button></div>
+            </div>
+        </section>
+        <section id="gameOver" class="screen">
+            <div id="gameOver-content">
+                <div id="gameOver-content-header">
+                    <div id="gameOver-content-header-headline">
+                        <div class="gameOver-content-header-headline-icons"><svg class="menu-about-intro-scroll-icon"
+                                viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 8H0L2.99493 0H7.27923L4.28429 8ZM10.6396 8H6.35534L9.36043 0H13.6447L10.6396 8ZM12.7208 8H17.0051L20 0H15.7158L12.7208 8Z" />
+                                </svg></div>
+                        <p id="gameOver-content-header-headline-copy">Game Over</p>
+                        <div class="gameOver-content-header-headline-icons"><svg viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 0L0 0L2.99493 8L7.27923 8L4.28429 0ZM10.6396 0L6.35534 0L9.36043 8L13.6447 8L10.6396 0ZM12.7208 0L17.0051 0L20 8L15.7158 8L12.7208 0Z" />
+                                </svg></div>
+                    </div>
+                    <p id="gameOver-content-header-subline"><span
+                            id="gameOver-content-header-subline-level-title"></span><br><span
+                            id="gameOver-content-header-subline-level-descr"></span></p>
+                </div>
+                <div id="gameOver-content-inner">
+                    <div id="gameOver-content-inner-bg" class="bg-shape-octa">
+                        <div class="bg-shape-octa-corners-top"></div>
+                        <div class="bg-shape-octa-corners-bottom"></div>
+                    </div>
+                    <div id="gameOver-content-inner-icons"><svg class="gameOver-content-inner-icon" viewBox="0 0 20 20"
+                            fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                            class="gameOver-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                            </svg> <svg class="gameOver-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                            </svg> <svg class="gameOver-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                            </svg></div>
+                    <div id="gameOver-content-inner-countdown">
+                        <p id="gameOver-content-inner-countdown-digit-a">1</p>
+                        <p id="gameOver-content-inner-countdown-digit-b">0</p>
+                    </div>
+                    <div id="gameOver-content-inner-countdown-progress-a"
+                        class="gameOver-content-inner-countdown-progress">
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                    </div>
+                    <div id="gameOver-content-inner-countdown-progress-b"
+                        class="gameOver-content-inner-countdown-progress">
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                        <div class="gameOver-content-inner-countdown-progress-item"></div>
+                    </div>
+                </div>
+                <div id="gameOver-buttons"><button id="gameOver-quit-btn" class="gameOver-btn btn"
+                        aria-label="gameOver quit">
+                        <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 80 39" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12.1249 2L7.17088 6.95401L2 12.3719V24.5105V36.7664H67.8189L72.7663 31.5305L72.776 31.5202L72.7859 31.5102L77.7409 26.554V2H12.1249ZM0.308054 11.2508L5.77073 5.52714L5.7788 5.51869L5.78705 5.51043L10.9679 0.329543C11.0876 0.209852 11.2293 0.127636 11.3792 0.0827091C11.5014 0.0295047 11.6362 0 11.778 0H78.5C78.5135 0 78.5269 0.000266143 78.5402 0.000793457H79.7409V26.9727C79.7409 27.2851 79.5977 27.564 79.3734 27.7473C79.363 27.7588 79.3523 27.7699 79.3413 27.781L74.1717 32.9519L69.2076 38.2056C69.1358 38.2815 69.0552 38.3435 68.9691 38.3914C68.7859 38.62 68.5042 38.7664 68.1884 38.7664H1.19833C0.823289 38.7664 0.496466 38.56 0.325323 38.2545C0.125395 38.0716 0 37.8086 0 37.5164V24.5105V11.9728C0 11.689 0.118201 11.4328 0.308054 11.2508Z" />
+                            </svg> <span class="btn-copy">quit</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                    </button> <button id="gameOver-restart-btn" class="gameOver-btn btn" aria-label="gameOver restart">
+                        <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 110 39" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M11.7744 2L6.80264 6.9718L2 11.8927V24.5V36.7499H96.3231L107.053 26.2092V2H11.7744ZM0.146595 10.9784C0.188876 10.9037 0.241233 10.8333 0.303662 10.7693L5.41422 5.53293L5.42272 5.52422L5.42277 5.52428L10.6037 0.343386C10.7549 0.192184 10.9411 0.100786 11.1347 0.068818C11.2479 0.024394 11.3711 0 11.5 0H107.5C107.517 0 107.533 0.000410072 107.55 0.0012207H109.053V26.5C109.053 26.8178 108.904 27.101 108.673 27.2841C108.623 27.4211 108.542 27.5489 108.432 27.657L97.6815 38.2187C97.5374 38.3602 97.3626 38.4481 97.1803 38.4829C97.0018 38.6486 96.7627 38.7499 96.5 38.7499H1.31314C1.00483 38.7499 0.729115 38.6104 0.545677 38.391C0.221763 38.2256 0 37.8887 0 37.5V24.5V11.5C0 11.3089 0.0536036 11.1303 0.146595 10.9784Z" />
+                            </svg> <span class="btn-copy">restart</span> <svg class="btn-marker" viewBox="0 0 9 9"
+                            fill="none">
+                            <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                    </button></div>
+            </div>
+        </section>
+        <section id="credits" class="screen">
+            <div id="credits-content">
+                <div id="credits-content-header">
+                    <div id="credits-content-header-headline">
+                        <div class="credits-content-header-headline-icons"><svg class="menu-about-intro-scroll-icon"
+                                viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 8H0L2.99493 0H7.27923L4.28429 8ZM10.6396 8H6.35534L9.36043 0H13.6447L10.6396 8ZM12.7208 8H17.0051L20 0H15.7158L12.7208 8Z" />
+                                </svg></div>
+                        <p id="credits-content-header-headline-copy">Credits</p>
+                        <div class="credits-content-header-headline-icons"><svg viewBox="0 0 20 8" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4.28429 0L0 0L2.99493 8L7.27923 8L4.28429 0ZM10.6396 0L6.35534 0L9.36043 8L13.6447 8L10.6396 0ZM12.7208 0L17.0051 0L20 8L15.7158 8L12.7208 0Z" />
+                                </svg></div>
+                    </div>
+                    <p id="credits-content-header-subline">Darkstar Fury: Evo I</p>
+                </div>
+                <div id="credits-content-inner">
+                    <div id="credits-content-inner-icons"><svg class="credits-content-inner-icon" viewBox="0 0 20 20"
+                            fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 2H19.0029H20.0029V0H19.0029H1.55286V2.75373e-05H0V19V20H2V19V2Z" /></svg> <svg
+                            class="credits-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                            </svg> <svg class="credits-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                            </svg> <svg class="credits-content-inner-icon" viewBox="0 0 20 20" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                            </svg></div>
+                    <div id="credits-content-inner-bg" class="bg-shape-octa">
+                        <div class="bg-shape-octa-corners-top"></div>
+                        <div class="bg-shape-octa-corners-bottom"></div>
+                    </div>
+                    <div id="credits-content-inner-blur-top" class="credits-content-inner-blur"></div>
+                    <div id="credits-content-inner-blur-bottom" class="credits-content-inner-blur"></div>
+                    <div id="credits-content-list-scrollWrapper">
+                        <ul id="credits-content-list">
+                            <li class="credits-content-list-item">
+                                <p class="credits-content-list-item-headline">Final Stats</p>
+                                <p id="credits-content-list-item-stats" class="credits-content-list-item-copy">
+                                    JohnDoe<br>Rank: #03<br>Scores: 450000</p>
+                            </li>
+                            <li class="credits-content-list-item">
+                                <p class="credits-content-list-item-headline">Crafted by</p>
+                                <p class="credits-content-list-item-copy">Patrick Heintzmann</p>
+                            </li>
+                            <li class="credits-content-list-item">
+                                <p class="credits-content-list-item-headline">Music by</p>
+                                <p class="credits-content-list-item-copy">Nightride FM</p>
+                            </li>
+                            <li class="credits-content-list-item">
+                                <p class="credits-content-list-item-headline">Music Artists</p>
+                                <p id="credits-playlist" class="credits-content-list-item-copy"></p>
+                            </li>
+                            <li class="credits-content-list-item">
+                                <p class="credits-content-list-item-headline">Shout-Out</p>
+                                <p class="credits-content-list-item-copy">I'm give up<br>your appellation's<br>technical
+                                    monkey</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div><button id="credits-quit-btn" class="btn" aria-label="credits quit">
+                    <div class="btn-bg"></div><svg class="btn-border" viewBox="0 0 80 39" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M12.1249 2L7.17088 6.95401L2 12.3719V24.5105V36.7664H67.8189L72.7663 31.5305L72.776 31.5202L72.7859 31.5102L77.7409 26.554V2H12.1249ZM0.308054 11.2508L5.77073 5.52714L5.7788 5.51869L5.78705 5.51043L10.9679 0.329543C11.0876 0.209852 11.2293 0.127636 11.3792 0.0827091C11.5014 0.0295047 11.6362 0 11.778 0H78.5C78.5135 0 78.5269 0.000266143 78.5402 0.000793457H79.7409V26.9727C79.7409 27.2851 79.5977 27.564 79.3734 27.7473C79.363 27.7588 79.3523 27.7699 79.3413 27.781L74.1717 32.9519L69.2076 38.2056C69.1358 38.2815 69.0552 38.3435 68.9691 38.3914C68.7859 38.62 68.5042 38.7664 68.1884 38.7664H1.19833C0.823289 38.7664 0.496466 38.56 0.325323 38.2545C0.125395 38.0716 0 37.8086 0 37.5164V24.5105V11.9728C0 11.689 0.118201 11.4328 0.308054 11.2508Z" />
+                        </svg> <span class="btn-copy">quit</span> <svg class="btn-marker" viewBox="0 0 9 9" fill="none">
+                        <path d="M4.57.13h2.66C8.21.13 9 .92 9 1.9v5.33C9 8.21 8.21 9 7.23 9H4.57L.14 4.57" /></svg>
+                </button>
+            </div>
+        </section>
+        <section id="rotateDevice" class="screen">
+            <div id="rotateDevice-content">
+                <div id="rotateDevice-content-icons"><svg class="rotateDevice-content-icon" viewBox="0 0 21 20"
+                        fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M2.94714 2H19.95H20.95V0H19.95H2.5V2.75373e-05H0.947144V19V20H2.94714V19V2Z" /></svg>
+                    <svg class="rotateDevice-content-icon" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M18.0014 1.9986L18.0014 19.0015V20.0015H20.0014V19.0015L20.0014 1.55145H20.0014V-0.00140381L1.00141 -0.00140381L0.00140762 -0.00140381V1.9986L1.00141 1.9986L18.0014 1.9986Z" />
+                        </svg> <svg class="rotateDevice-content-icon" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M18.0014 18.0014L0.998577 18.0014H-0.00142288V20.0014H0.998577L18.4486 20.0014V20.0014H20.0014L20.0014 1.00141V0.00140762H18.0014V1.00141L18.0014 18.0014Z" />
+                        </svg> <svg class="rotateDevice-content-icon" viewBox="0 0 20 20" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M2 18.0029L2 1.00001V1.14441e-05H0L0 1.00001L0 18.45H2.75373e-05L2.75373e-05 20.0029L19 20.0029H20V18.0029H19L2 18.0029Z" />
+                        </svg></div>
+                <h3 id="rotateDevice-content-copy" class="section-copy">rotate device</h3>
+            </div>
+        </section>
+        <section id="notSupported" class="screen">
+            <div id="notSupported_content">
+                <p id="notSupported_content_copy">Device is not supported</p>
+            </div>
+        </section><svg viewBox="0 0 180 100">
+            <filter id="filter-noise" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0 0.000001" result="NOISE" numOctaves="2" />
+                <feDisplacementMap in="SourceGraphic" in2="NOISE" scale="20" xChannelSelector="R" yChannelSelector="R">
+                </feDisplacementMap>
+            </filter>
+        </svg>
+    </main>
+</body>
+
+</html>
